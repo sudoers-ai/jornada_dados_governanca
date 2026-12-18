@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Em `chamados/p2.sql`, troque a expressao por algo como `(cpf ~ '^[0-9]{11}$' AND cpf <> '00000000000') AS preenchido`. Isso exige 11 digitos e descarta o placeholder. Depois `make sql f=chamados/p2.sql` e `make conferir c=p2`.

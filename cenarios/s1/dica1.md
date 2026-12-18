@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** O banco tem um catalogo de todas as colunas: `SELECT table_schema, table_name, column_name FROM information_schema.columns WHERE table_schema IN ('gov','chamados') ORDER BY 1,2,3;`. Cruze isso com `chamados.dicionario`: onde aparece uma coluna que o juridico marca como dado pessoal?

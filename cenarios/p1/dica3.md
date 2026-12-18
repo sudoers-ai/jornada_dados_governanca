@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Em `chamados/p1.sql`, deixe o INSERT de `chamados.contrato_pedidos` com as colunas reais (id, dt_venda, valor_bruto, status, cliente_id, cupom) e troque a versao: `UPDATE chamados.contrato_versao SET versao='2.0.0';`. Uma coluna renomeada quebra o consumidor, entao sobe a versao MAIOR. Depois `make sql f=chamados/p1.sql` e `make conferir c=p1`.

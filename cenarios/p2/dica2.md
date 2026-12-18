@@ -1,0 +1,1 @@
+**Dica 2: o que esta errado.** A regra so testa `cpf IS NOT NULL`. String vazia, espacos, `00000000000`, `N/D` e `123` nao sao nulos, entao passam. Falta exigir o formato: 11 digitos, e nada de placeholder de zeros.

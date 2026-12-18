@@ -1,0 +1,1 @@
+**Dica 2: o que esta errado.** O fornecedor renomeou `valor_total` para `valor_bruto` e acrescentou `cupom`, sem avisar. O contrato ainda fala em `valor_total` (que sumiu) e nao conhece `valor_bruto` nem `cupom`. Alem disso, a versao continua `1.0.0`.

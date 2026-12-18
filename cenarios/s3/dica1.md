@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Pense numa linha por dimensao. Completude: ha CPF em todas as linhas? Validade: todo e-mail tem `@` e todo CPF tem 11 digitos? Unicidade: algum CPF repetido? Consistencia: toda UF esta em `chamados.uf_valida`? Atualidade: alguma `dt_cadastro` depois de `gov.ref()`?

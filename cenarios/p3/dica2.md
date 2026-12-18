@@ -1,0 +1,1 @@
+**Dica 2: o que esta errado.** A visao particiona por `cpf` como texto. "111.111.111-11" e "11111111111" sao textos diferentes, entao a regra nao ve que sao o mesmo cliente. E preciso comparar so os digitos.
