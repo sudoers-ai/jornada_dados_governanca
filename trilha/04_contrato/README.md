@@ -45,8 +45,9 @@ obrigatórias da origem, ou declara um tipo errado, reprova.
 
 `make gabarito e=4` aplica o contrato de referência.
 
-## Aula no canal
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
 - [Data Modeling 02 - DER e ambiente transacional](https://www.youtube.com/watch?v=_fgJFmmQVaU)
-
-- [Data Modeling 03 - Entendendo o transacional e suas limitações](https://www.youtube.com/watch?v=5o1Dxz91rKY)
+- [Data Modeling 03 - Entendendo o transacional e suas limitações na modelagem analítica](https://www.youtube.com/watch?v=5o1Dxz91rKY)
+<!-- videos:fim -->

@@ -44,6 +44,8 @@ dono, um steward ou um custodian, a conferência reprova.
 `make gabarito e=1` preenche o inventário com uma resposta pronta, para você
 comparar.
 
-## Aula no canal
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [A História do Bit, Cap. 04 - A Forma do Conhecimento (da tabua de argila ao Data Vault)](https://www.youtube.com/watch?v=N4nfVag-UWY)
+- [Capítulo 04 — A Forma do Conhecimento: Da Tábua de Argila ao Data Vault](https://www.youtube.com/watch?v=N4nfVag-UWY)
+<!-- videos:fim -->

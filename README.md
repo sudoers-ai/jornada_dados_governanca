@@ -79,18 +79,31 @@ todo aluno vê exatamente os mesmos números.
 As aulas do canal **@TalkSudoers** que apoiam esta trilha vêm de dois cursos: o
 [Curso Data Modeling](https://www.youtube.com/playlist?list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8)
 e a série [A História do Bit](https://www.youtube.com/playlist?list=PLN6BLxkzCZuM).
-Cada roteiro indica os vídeos da sua etapa; a lista completa:
+Cada etapa aponta o vídeo que casa com ela; abaixo ficam os cortes de apoio e as
+aulas para aprofundar.
+
+<!-- videos:inicio apoio -->
+## 📚 Material de apoio
+
+Cortes rápidos que ajudam no dia a dia.
+
+**Contrato, qualidade e governança de dados**
+
+- [Contrato de Dados  Evite Problemas e Colabore Melhor](https://www.youtube.com/shorts/34VocKcma38)
+- [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA)
+- [Data Mesh não é só uma moda](https://www.youtube.com/shorts/NBCD5AgqPBs)
+- [Governança de Machine Learning importa!](https://www.youtube.com/shorts/tRqdzuiGugA)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas mais longas, para quem quer ir além da trilha.
 
 **Curso Data Modeling**
-- [Data Modeling 01 - Introducao ao ambiente](https://www.youtube.com/watch?v=Kc-mmy8eMcA)
-- [Data Modeling 02 - DER e ambiente transacional](https://www.youtube.com/watch?v=_fgJFmmQVaU)
-- [Data Modeling 03 - Entendendo o transacional e suas limitações](https://www.youtube.com/watch?v=5o1Dxz91rKY)
-- [Data Modeling 06 - Construindo meu Data Warehouse](https://www.youtube.com/watch?v=7iB8tvWbVpw)
-- [Data Modeling 07 - O poder do ETL e do SQL para manipular os dados](https://www.youtube.com/watch?v=DHinno_tFmc)
 
-**A História do Bit**
-- [Cap. 04 - A Forma do Conhecimento (da tabua de argila ao Data Vault)](https://www.youtube.com/watch?v=N4nfVag-UWY)
-- [Cap. 08 - A Era da Inteligencia (quando os sistemas comecaram a decidir)](https://www.youtube.com/watch?v=ocJKaszdTgA)
+- [Data Modeling 01 - Introdução ao ambiente](https://www.youtube.com/watch?v=Kc-mmy8eMcA)
+<!-- videos:fim aprofundar -->
 
 Governança ainda não tem um curso próprio no canal: etapas sem aula ficam sem
 vídeo, de propósito.
