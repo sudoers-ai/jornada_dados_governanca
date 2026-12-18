@@ -8,3 +8,11 @@ dizer: não tem dono, não tem steward, não tem custodian.
 
 Sem responsável, ninguém corrige um erro nem aprova um acesso. Pode registrar
 quem cuida dessa tabela no nosso inventário?
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Data Mesh não é só uma moda](https://www.youtube.com/shorts/NBCD5AgqPBs) — corte rápido
+<!-- videos:fim -->

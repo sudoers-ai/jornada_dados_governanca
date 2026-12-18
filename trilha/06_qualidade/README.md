@@ -38,3 +38,9 @@ Fica um defeito sem regra, e a conferência reprova.
 ## Travou?
 
 `make gabarito e=6` aplica as regras de referência.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA) — corte rápido
+<!-- videos:fim -->

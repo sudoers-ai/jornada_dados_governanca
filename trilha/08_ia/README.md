@@ -34,7 +34,9 @@ CPF cru, ou uma tabela sem dono, a porta barra e a conferência reprova.
 `make gabarito e=8` aplica a liberação de referência.
 
 <!-- videos:inicio -->
-## 🎬 Vídeos desta etapa
+## 🎬 Vídeos e artigos desta etapa
 
 - [Capítulo 08 — A Era da Inteligência: Quando os Sistemas Começaram a Decidir](https://www.youtube.com/watch?v=ocJKaszdTgA)
+- [Governança de Machine Learning importa!](https://www.youtube.com/shorts/tRqdzuiGugA) — corte rápido
+- [Capítulo 08 — A Era da Inteligência: Quando os Sistemas Começaram a Decidir](https://medium.com/@aquino.vale/cap%C3%ADtulo-08-a-era-da-intelig%C3%AAncia-quando-os-sistemas-come%C3%A7aram-a-decidir-2d597759678c) — artigo
 <!-- videos:fim -->
