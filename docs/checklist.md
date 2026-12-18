@@ -17,6 +17,18 @@
 - [ ] Etapa 8 - IA: `make conferir e=8`
 
 ## Chamados (depois da trilha)
+
+Junior:
 - [ ] j1 - De quem e esta tabela?
 - [ ] j2 - Esse campo pode ir para o parceiro?
 - [ ] j3 - Qual e a definicao de faturamento?
+
+Pleno:
+- [ ] p1 - O fornecedor mudou a coluna sem avisar
+- [ ] p2 - O indicador de completude esta mentindo
+- [ ] p3 - O mesmo cliente entrou duas vezes na campanha
+
+Senior:
+- [ ] s1 - O juridico quer saber onde esta o CPF do cliente
+- [ ] s2 - Direito ao esquecimento: apague o cliente de tudo
+- [ ] s3 - A auditoria quer uma bateria de testes do cadastro
