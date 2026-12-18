@@ -13,6 +13,11 @@ DC    := docker compose
 FERR  := $(DC) exec -T ferramentas
 PSQL  := psql -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers_dw
 
+# as ferramentas rodam com o SEU usuario: os arquivos que elas gravam em /app
+# (inventario, contratos) continuam seus, mesmo com UID != 1000 (ex.: runner)
+export UID := $(shell id -u)
+export GID := $(shell id -g)
+
 $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 export PORTA_POSTGRES
