@@ -34,7 +34,7 @@ services:
     networks: [gov_net]
 
   ferramentas:
-    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA:-2027.1}
+    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA}
     container_name: governanca_ferramentas
     environment:
       TZ: America/Sao_Paulo
@@ -64,7 +64,7 @@ services:
   # e GERATIVA (o gerador canonico, md5 c3dfeabc..., reproduz este mesmo
   # momento e alimenta as extensoes). O volume serve de ancora para conferir.
   liga-dados:
-    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO:-v1-padrao-2026-09}
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO}
     container_name: governanca_dados
     volumes:
       - momento:/momento

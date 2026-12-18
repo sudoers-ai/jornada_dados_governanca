@@ -17,18 +17,27 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 export PORTA_POSTGRES
 
-# Versao da familia de imagens e do momento de dados (ver liga.versao).
--include liga.versao
-export FAMILIA MOMENTO
-
-# Alvos comuns da Liga (instalar, atualizar, restaurar-momento, conferir-momento,
-# liga-momento-instalado). Chega como copia fiel; ver ferramentas/familia/.
--include liga.mk
+# ---- familia de imagens e momento dos dados (peca comum: liga.mk) ----
+# O core dos dados e o MOMENTO v1-padrao-2026-09, reproduzido pelo gerador
+# canonico (md5 c3dfeabc, identico ao momento) e carregado por
+# carga/carregar.sh; as extensoes (transportes, pagamentos, status, cadastro
+# gov) rodam sobre ele. Por isso restaurar-momento recarrega essa carga
+# gerativa e conferir-momento confere as contagens-ancora do momento.
+LIGA_SERVICO_BANCO := postgres
+LIGA_SERVICO_DADOS := liga-dados
+LIGA_VOLUME_BANCO  := pgdata
+LIGA_DB_USER       := sudoers
+LIGA_DB_NAME       := liga_sudoers_dw
+# o momento instalado = a pasta que o volume do liga-dados carrega
+LIGA_CMD_MOMENTO   := $(FERR) sh -c 'ls -1 /momento 2>/dev/null | head -1'
+# confere as contagens-ancora do momento no transacional (erro => reprova)
+LIGA_CMD_CONFERIR  := $(FERR) psql -v ON_ERROR_STOP=1 -tAqX -U sudoers -d liga_sudoers -c "SELECT 1/(CASE WHEN (SELECT count(*) FROM pessoas)=500 AND (SELECT count(*) FROM produtos)=200 AND (SELECT count(*) FROM pedidos)=5000 AND (SELECT count(*) FROM itens_pedidos)=14976 THEN 1 ELSE 0 END)"
+include liga.mk
 
 .PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
         psql sql conferir gabarito catalogo qualidade sla validar-contrato liberar-ia relatorios \
         cenario dica cenarios testar-trilha testar-cenarios \
-        testar-sem-solucao testar-com-solucao testar-docs
+        testar-sem-solucao testar-com-solucao testar-docs restaurar-momento
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -138,18 +147,29 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 
 # ------------------------------------------------- provas publicas (sem solucao)
 testar-docs: ## (prova) coerencia dos .md e sentinela da familia de imagens
-	@$(FERR) python tests/conferir_docs.py
-	@if [ -f checar_familia.py ]; then $(FERR) python checar_familia.py; \
-	 else echo "  (sentinela da familia: checar_familia.py ainda nao copiado)"; fi
+	@python3 tests/conferir_docs.py
+	@python3 checar_familia.py .
 
-testar-sem-solucao: ## (prova) etapas reprovam com nada feito + chamados reprovam sem s= + docs
-	@bash scripts/esperar.sh
-	@$(FERR) python tests/testar_trilha.py --reprova
+testar-sem-solucao: subir ## (prova) etapas e chamados reprovam sem nada feito + docs
+	@$(FERR) python tests/testar_trilha.py
 	@$(FERR) python tests/testar_cenarios.py
 	@$(MAKE) --no-print-directory testar-docs
 
-testar-com-solucao: ## (prova, repo privado) aplica SOLUCOES=pasta: solucoes aprovam, erradas reprovam
+testar-com-solucao: subir ## (prova, repo privado) aplica SOLUCOES=pasta: solucoes aprovam, erradas reprovam
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=caminho/da/pasta" && exit 1)
-	@bash scripts/esperar.sh
 	@rm -rf saida/solucoes && mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
 	@$(FERR) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r
+
+# ---- restaurar-momento do governanca: carga GERATIVA (= momento) ----
+# Sobrescreve o alvo generico do liga.mk: aqui o banco nao vem de uma imagem
+# de dados, e sim do gerador canonico (identico ao momento por md5).
+restaurar-momento:
+	@if [ "$(SIM)" != "1" ]; then \
+	  echo "  Isto APAGA o banco e recarrega o momento $(MOMENTO)."; \
+	  printf "  Para confirmar, digite SIM: "; read r; \
+	  [ "$$r" = "SIM" ] || { echo "  Cancelado."; exit 1; }; \
+	fi
+	@$(DC) up -d
+	@bash scripts/esperar.sh
+	@$(FERR) bash carga/carregar.sh --limpar
+	@echo "  Momento $(MOMENTO) recarregado (carga do gerador canonico)."
