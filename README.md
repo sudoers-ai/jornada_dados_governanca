@@ -1,5 +1,7 @@
 # Liga Sudoers - Governanca, Catalogo, Contratos e Qualidade de Dados
 
+<!-- JORNADA_NOME: pendente -->
+
 > Parte da Jornada de Dados. Repositorio **autocontido**: roda sozinho, 100%
 > Docker. No Windows, siga antes o [guia do WSL2](docs/windows.md).
 
@@ -62,9 +64,23 @@ numeros.
 - [Comandos make](docs/comandos.md) · [Glossario](docs/glossario.md) · [FAQ](docs/faq.md)
 - [Guia de Windows (WSL2)](docs/windows.md) · [Checklist](docs/checklist.md)
 
-## Aula no canal
+## 📺 Recursos complementares
 
+As aulas do canal **@TalkSudoers** que apoiam esta trilha vem de dois cursos: o
+[Curso Data Modeling](https://www.youtube.com/playlist?list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8)
+e a serie [A Historia do Bit](https://www.youtube.com/playlist?list=PLN6BLxkzCZuM).
+Cada roteiro indica os videos da sua etapa; a lista completa:
+
+**Curso Data Modeling**
 - [Data Modeling 01 - Introducao ao ambiente](https://www.youtube.com/watch?v=Kc-mmy8eMcA)
+- [Data Modeling 02 - DER e ambiente transacional](https://www.youtube.com/watch?v=_fgJFmmQVaU)
+- [Data Modeling 03 - Entendendo o transacional e suas limitacoes](https://www.youtube.com/watch?v=5o1Dxz91rKY)
+- [Data Modeling 06 - Construindo meu Data Warehouse](https://www.youtube.com/watch?v=7iB8tvWbVpw)
+- [Data Modeling 07 - O poder do ETL e do SQL para manipular os dados](https://www.youtube.com/watch?v=DHinno_tFmc)
 
-As demais aulas estao em cada etapa, onde ha vigeo. Governanca ainda nao tem um
-curso proprio no canal: etapas sem aula ficam sem video, de proposito.
+**A Historia do Bit**
+- [Cap. 04 - A Forma do Conhecimento (da tabua de argila ao Data Vault)](https://www.youtube.com/watch?v=N4nfVag-UWY)
+- [Cap. 08 - A Era da Inteligencia (quando os sistemas comecaram a decidir)](https://www.youtube.com/watch?v=ocJKaszdTgA)
+
+Governanca ainda nao tem um curso proprio no canal: etapas sem aula ficam sem
+video, de proposito.

@@ -17,7 +17,7 @@ Cada chamado e uma pasta em cenarios/<c>/:
     conferir.sql          devolve linhas (ok, texto): o que precisa estar certo.
                           As linhas '-- objeto: schema.nome' dizem o que tem que existir.
 
-O repositorio nao sabe de moedas: o relogio e as moedas sao do app (Jornada).
+O repositorio nao sabe de tokens: o relogio e os tokens de conhecimento sao da Jornada.
 O estado fica em .cenarios.json (fora do git).
 """
 import datetime

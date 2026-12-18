@@ -41,8 +41,8 @@ vazio a cada `make cenario` e some com o `make cenario c=0`. O motor fica em
   que nem o `make gabarito` nem o `make carregar` consertam.
 - **So vale com o chamado aberto:** sem o `make cenario`, o `make conferir c=` reprova.
 - **A ultima linha diz o que falta**, em portugues: e ela que a Jornada mostra.
-- **O repositorio nao sabe de moedas.** O relogio, o preco das dicas e as moedas
-  sao da Jornada (o app).
+- **O repositorio nao sabe de tokens.** O relogio, o preco das dicas e os tokens
+  de conhecimento sao da Jornada.
 - **Sem solucao aqui:** o repositorio e publico. As solucoes ficam num lugar privado.
 - **CPF e afins sao sinteticos:** nos chamados, os CPFs tem digitos repetidos
   (`11111111111`...), nunca um numero de pessoa real.
