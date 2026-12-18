@@ -60,3 +60,7 @@ apoio:
 artigos_chamados:
   j1:
     - dcceb5b874f2
+
+# Desafio Bilingue: artigos em ingles (so ids), no fim de "Para aprofundar".
+desafio_bilingue:
+  - f12156cf568e
