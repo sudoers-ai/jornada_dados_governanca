@@ -15,4 +15,5 @@ quem cuida dessa tabela no nosso inventário?
 Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
 
 - [Data Mesh não é só uma moda](https://www.youtube.com/shorts/NBCD5AgqPBs) — corte rápido
+- [Um pouco de governança](https://medium.com/@aquino.vale/um-pouco-de-governan%C3%A7a-dcceb5b874f2) — artigo
 <!-- videos:fim -->
