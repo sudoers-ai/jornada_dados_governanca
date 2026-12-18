@@ -1,0 +1,1 @@
+**Como resolver.** No arquivo `chamados/j1.sql`, descomente o ultimo INSERT e preencha os tres papeis. Como e um relatorio de faturamento, o dono natural e o Comercial. Depois: `make sql f=chamados/j1.sql` e `make conferir c=j1`.

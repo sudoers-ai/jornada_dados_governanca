@@ -1,0 +1,1 @@
+**Como resolver.** `CREATE OR REPLACE VIEW chamados.faturamento_comercial` com o mesmo filtro do financeiro: `WHERE status_atual NOT IN ('cancelado','devolvido')`. Depois `make sql f=chamados/j3.sql` e `make conferir c=j3`.

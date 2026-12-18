@@ -1,0 +1,1 @@
+**O que esta errado.** Falta a linha de `faturamento_regional` no inventario. Toda tabela precisa de dono (quem responde no negocio), steward (quem cuida da definicao) e custodian (quem cuida da guarda tecnica).

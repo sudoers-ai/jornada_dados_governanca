@@ -1,0 +1,1 @@
+**Como resolver.** Classifique cpf como `restrita` e email como `confidencial` (os dois com dado_pessoal true). Depois `CREATE OR REPLACE VIEW chamados.extrato_parceiro` mantendo a coluna cpf, mas mascarada, por exemplo `'***.' || substr(cpf,4,3) || '.' || substr(cpf,7,3) || '-**'`.
