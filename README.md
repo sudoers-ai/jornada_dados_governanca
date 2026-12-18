@@ -12,15 +12,25 @@ de dados, define o SLA e as regras de qualidade, classifica o que é sensível e
 decide o que a IA pode ler. **Aqui se DEFINEM as regras**; a implementação e o
 monitoramento são de outras disciplinas.
 
-## Antes de comecar
+## Instalar
+
+Você só precisa de **Docker** (com o Docker Compose v2). Não instala Python nem
+nada na máquina: tudo roda em contêineres da família de imagens da Jornada.
 
 ```bash
 make verificar   # confere Docker, porta e memoria
+make instalar    # baixa as imagens da familia (uma vez; ~2,5 GB)
 make subir       # sobe o banco e carrega o ambiente (leva ~1 min na 1a vez)
 make status      # onde eu parei?
 ```
 
-O ambiente usa a porta `9101` (só em `127.0.0.1`). Ocupada? Troque no `.env`.
+Precisa de cerca de **3 GB de disco** para as imagens e **4 GB de memória**
+livres para o Docker. O ambiente usa a porta `9101` (só em `127.0.0.1`).
+Ocupada? Troque no `.env`.
+
+As imagens vêm fixadas em [`liga.versao`](liga.versao) (família `2027.1`,
+momento `v1-padrao-2026-09`): todo aluno usa exatamente as mesmas imagens e
+os mesmos números. Para trocar de versão depois, `make atualizar`.
 
 ## A trilha (8 etapas)
 
@@ -55,9 +65,9 @@ Confira:
 make conferir e=0
 ```
 
-De onde vem o ambiente: [carga/README.md](carga/README.md). Os dados são
-**deterministicos** (semente 42, foto de 01/09/2026): todo aluno vê os mesmos
-números.
+De onde vem o ambiente: [carga/README.md](carga/README.md). Os dados são o
+**momento `v1-padrao-2026-09`** da Liga (semente 42, foto de 01/09/2026):
+todo aluno vê exatamente os mesmos números.
 
 ## Recursos
 

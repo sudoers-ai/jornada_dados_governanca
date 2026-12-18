@@ -1,0 +1,25 @@
+# Provas publicas do curso (sem solucoes): roda nos servidores gratuitos do
+# GitHub. Modelo da peca comum comum/provas-publico.yml da familia 2027.1.
+#   - as etapas reprovam com nada feito;
+#   - os chamados reprovam sem a solucao;
+#   - a documentacao e a familia de imagens conferem (testar-docs).
+# Nenhuma solucao, gabarito ou saida de consulta aparece no log.
+name: provas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  provas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar as imagens da familia
+        run: make instalar
+      - name: Subir o ambiente
+        run: make subir
+      - name: Provas sem solucao
+        run: make testar-sem-solucao

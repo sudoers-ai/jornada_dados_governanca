@@ -17,9 +17,18 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 export PORTA_POSTGRES
 
+# Versao da familia de imagens e do momento de dados (ver liga.versao).
+-include liga.versao
+export FAMILIA MOMENTO
+
+# Alvos comuns da Liga (instalar, atualizar, restaurar-momento, conferir-momento,
+# liga-momento-instalado). Chega como copia fiel; ver ferramentas/familia/.
+-include liga.mk
+
 .PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
         psql sql conferir gabarito catalogo qualidade sla validar-contrato liberar-ia relatorios \
-        cenario dica cenarios testar-trilha testar-cenarios
+        cenario dica cenarios testar-trilha testar-cenarios \
+        testar-sem-solucao testar-com-solucao testar-docs
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -38,7 +47,7 @@ verificar:   ## confere Docker, porta e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
 subir:       ## sobe o banco e as ferramentas, e carrega tudo na primeira vez
-	$(DC) up -d --build
+	$(DC) up -d
 	@echo "aguardando os containers ficarem prontos..."
 	@bash scripts/esperar.sh
 	@$(FERR) bash carga/carregar.sh
@@ -126,3 +135,21 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 	@bash scripts/esperar.sh
 	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
 	@$(FERR) python tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
+
+# ------------------------------------------------- provas publicas (sem solucao)
+testar-docs: ## (prova) coerencia dos .md e sentinela da familia de imagens
+	@$(FERR) python tests/conferir_docs.py
+	@if [ -f checar_familia.py ]; then $(FERR) python checar_familia.py; \
+	 else echo "  (sentinela da familia: checar_familia.py ainda nao copiado)"; fi
+
+testar-sem-solucao: ## (prova) etapas reprovam com nada feito + chamados reprovam sem s= + docs
+	@bash scripts/esperar.sh
+	@$(FERR) python tests/testar_trilha.py --reprova
+	@$(FERR) python tests/testar_cenarios.py
+	@$(MAKE) --no-print-directory testar-docs
+
+testar-com-solucao: ## (prova, repo privado) aplica SOLUCOES=pasta: solucoes aprovam, erradas reprovam
+	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=caminho/da/pasta" && exit 1)
+	@bash scripts/esperar.sh
+	@rm -rf saida/solucoes && mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
+	@$(FERR) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r
