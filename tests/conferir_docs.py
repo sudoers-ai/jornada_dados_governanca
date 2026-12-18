@@ -53,6 +53,11 @@ for arq in mds():
 
 # 2, 3, 4. make, e= e c= --------------------------------------------------
 alvos_make = set(re.findall(r"^([a-zA-Z0-9_-]+):", ler("Makefile"), re.M))
+# Alvos que chegam do liga.mk comum (familia de imagens da Liga):
+alvos_make |= {"instalar", "atualizar", "restaurar-momento",
+               "conferir-momento", "liga-momento-instalado"}
+if os.path.exists(os.path.join(RAIZ, "liga.mk")):
+    alvos_make |= set(re.findall(r"^([a-zA-Z0-9_-]+):", ler("liga.mk"), re.M))
 ETAPAS = {str(n) for n in range(0, 9)} | {"N"}
 CHAMADOS = {d for d in os.listdir(os.path.join(RAIZ, "cenarios"))
             if os.path.isfile(os.path.join(RAIZ, "cenarios", d, "chamado.md"))} | {"0", "j1"}

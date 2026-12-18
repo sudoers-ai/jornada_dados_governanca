@@ -1,6 +1,6 @@
 # O fornecedor mudou a coluna sem avisar
 
-**De:** Capitao Manza, do Comercial
+**De:** Capitão Manza, do Comercial
 
 O painel de faturamento parou de fechar com a origem desde a última carga. O
 fornecedor dos pedidos (o time de vendas) entregou a tabela de hoje em

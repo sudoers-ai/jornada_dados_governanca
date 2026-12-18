@@ -1,6 +1,6 @@
 # Esse campo pode ir para o parceiro?
 
-**De:** Marketing, via Jurídico
+**De:** Gabriela, de Governança
 
 Um parceiro quer um extrato dos clientes para uma campanha, e alguém montou a
 visão `extrato_parceiro` tirando tudo da tabela de cadastro: nome, CPF e e-mail

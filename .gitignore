@@ -1,4 +1,5 @@
 .env
+.liga.lock
 __pycache__/
 *.pyc
 .venv/

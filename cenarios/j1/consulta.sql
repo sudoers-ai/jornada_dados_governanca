@@ -12,7 +12,7 @@ CREATE TABLE chamados.inventario (
 );
 
 INSERT INTO chamados.inventario (tabela, dono, steward, custodian) VALUES
-  ('fato_pedidos',       'Comercial (Capita Manza)', 'Analista de Vendas',     'Engenharia de Dados da Liga'),
+  ('fato_pedidos',       'Comercial (Capitão Manza)', 'Analista de Vendas',     'Engenharia de Dados da Liga'),
   ('fato_ciclo_pedido',  'Operacoes (Thalyra)',      'Analista de Operacoes',  'Engenharia de Dados da Liga'),
   ('fato_entregas',      'Logistica (Thalyra)',      'Analista de Logistica',  'Engenharia de Dados da Liga'),
   ('dim_pessoas',        'Cadastro (Sudoers)',       'Steward de Clientes',    'Engenharia de Dados da Liga'),

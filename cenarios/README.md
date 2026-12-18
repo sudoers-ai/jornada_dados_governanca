@@ -64,7 +64,7 @@ tudo. Os erros do aluno são pegos (um `PROCEDURE` que estoura vira uma linha co
 | | Chamado | De quem | Nível |
 |---|---|---|---|
 | j1 | De quem é esta tabela? | Comercial | Júnior |
-| j2 | Esse campo pode ir para o parceiro? | Marketing, via Jurídico | Júnior |
+| j2 | Esse campo pode ir para o parceiro? | Gabriela, de Governança | Júnior |
 | j3 | Qual é a definição de faturamento? | Financeiro | Júnior |
 | p1 | O fornecedor mudou a coluna sem avisar | Comercial | Pleno |
 | p2 | O indicador de completude está mentindo | Qualidade de Dados | Pleno |

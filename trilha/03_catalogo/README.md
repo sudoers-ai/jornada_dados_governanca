@@ -39,8 +39,9 @@ para uma coluna que existe de verdade.
 
 `make gabarito e=3` preenche o catálogo de referência.
 
-## Aula no canal
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Data Modeling 06 - Construindo meu Data Warehouse](https://www.youtube.com/watch?v=7iB8tvWbVpw)
-
-- [Data Modeling 07 - O poder do ETL e do SQL para manipular os dados](https://www.youtube.com/watch?v=DHinno_tFmc)
+- [Data Modeling 06 - Construindo meu Data Warehouse (DW)](https://www.youtube.com/watch?v=7iB8tvWbVpw)
+- [Data Modeling 07 - O Poder do ETL e do SQL para manipular os dados.](https://www.youtube.com/watch?v=DHinno_tFmc)
+<!-- videos:fim -->

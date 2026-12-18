@@ -5,6 +5,7 @@
 #                GOVERNADO), no mesmo servidor, mais o schema gov
 #   ferramentas  Python com psycopg2 e PyYAML: roda a carga e as conferencias
 #
+# Imagens da familia 2027.1 (ghcr.io/sudoers-ai/...), fixadas em liga.versao.
 # Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
 # As portas so ficam visiveis na sua maquina (127.0.0.1).
 # ==========================================================================
@@ -13,7 +14,7 @@ name: jornada_dados_governanca
 services:
 
   postgres:
-    image: postgres:16
+    image: pgvector/pgvector:pg16
     container_name: governanca_postgres
     environment:
       TZ: America/Sao_Paulo
@@ -33,9 +34,10 @@ services:
     networks: [gov_net]
 
   ferramentas:
-    build: ./ferramentas
-    image: jornada_dados_governanca/ferramentas
+    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA:-2027.1}
     container_name: governanca_ferramentas
+    # roda com o SEU usuario: os arquivos que ela grava em /app continuam seus
+    user: "${UID:-1000}:${GID:-1000}"
     environment:
       TZ: America/Sao_Paulo
       PGHOST: postgres
@@ -44,16 +46,30 @@ services:
       PYTHONPATH: /app
     volumes:
       - ./:/app
+      - momento:/momento:ro
     working_dir: /app
     command: ["sleep", "infinity"]
     depends_on:
       postgres:
         condition: service_healthy
+      liga-dados:
+        condition: service_completed_successfully
     healthcheck:
       test: ["CMD-SHELL", "python -c 'import psycopg2, yaml' || exit 1"]
       interval: 5s
       timeout: 5s
       retries: 30
+    networks: [gov_net]
+
+  # Dados congelados do momento da Liga (universo v1): entrega /momento num
+  # volume nomeado. O banco deste curso NAO e carregado deste volume: a carga
+  # e GERATIVA (o gerador canonico, md5 c3dfeabc..., reproduz este mesmo
+  # momento e alimenta as extensoes). O volume serve de ancora para conferir.
+  liga-dados:
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO:-v1-padrao-2026-09}
+    container_name: governanca_dados
+    volumes:
+      - momento:/momento
     networks: [gov_net]
 
 networks:
@@ -62,3 +78,4 @@ networks:
 
 volumes:
   pgdata:
+  momento:

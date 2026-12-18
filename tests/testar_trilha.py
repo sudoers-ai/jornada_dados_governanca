@@ -48,6 +48,7 @@ def passa(n):
 
 
 def main():
+    so_reprova = "--reprova" in sys.argv
     guarda = tempfile.mkdtemp()
     for a in ARTEFATOS:
         shutil.copyfile(os.path.join(RAIZ, a), os.path.join(guarda, a.replace("/", "__")))
@@ -61,16 +62,17 @@ def main():
                 erros.append("etapa %d NAO reprovou com nada feito" % n)
                 print("  %sX%s etapa %d NAO reprovou com nada feito" % (R, F, n))
 
-        print()
-        print("2) passar com o gabarito:")
-        for n in range(1, gov.ULTIMA + 1):
-            gabarito.aplicar(n)
-        for n in range(1, gov.ULTIMA + 1):
-            if passa(n):
-                print("  %sOK%s etapa %d passa com o gabarito" % (V, F, n))
-            else:
-                erros.append("etapa %d NAO passou com o gabarito" % n)
-                print("  %sX%s etapa %d NAO passou com o gabarito" % (R, F, n))
+        if not so_reprova:
+            print()
+            print("2) passar com o gabarito:")
+            for n in range(1, gov.ULTIMA + 1):
+                gabarito.aplicar(n)
+            for n in range(1, gov.ULTIMA + 1):
+                if passa(n):
+                    print("  %sOK%s etapa %d passa com o gabarito" % (V, F, n))
+                else:
+                    erros.append("etapa %d NAO passou com o gabarito" % n)
+                    print("  %sX%s etapa %d NAO passou com o gabarito" % (R, F, n))
     finally:
         for a in ARTEFATOS:
             shutil.copyfile(os.path.join(guarda, a.replace("/", "__")), os.path.join(RAIZ, a))
@@ -80,8 +82,11 @@ def main():
     if erros:
         print("%sX %d problema(s) na trilha.%s" % (R, len(erros), F))
         return 1
-    print("%sOK trilha: %d etapas reprovam com nada feito e passam com o gabarito.%s"
-          % (V, gov.ULTIMA, F))
+    if so_reprova:
+        print("%sOK trilha: %d etapas reprovam com nada feito.%s" % (V, gov.ULTIMA, F))
+    else:
+        print("%sOK trilha: %d etapas reprovam com nada feito e passam com o gabarito.%s"
+              % (V, gov.ULTIMA, F))
     return 0
 
 
