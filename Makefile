@@ -1,0 +1,128 @@
+# ==========================================================================
+# Liga Sudoers - Governanca, Catalogo, Contratos e Qualidade - atalhos
+#
+#   make ajuda      lista tudo
+#
+# Dois atalhos acompanham a trilha inteira:
+#   make status          onde eu parei?  (os servicos e o resumo de cada etapa)
+#   make conferir e=N    fiz certo?      (uma etapa, item por item)
+# ==========================================================================
+.DEFAULT_GOAL := ajuda
+SHELL := /bin/bash
+DC    := docker compose
+FERR  := $(DC) exec -T ferramentas
+PSQL  := psql -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers_dw
+
+$(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
+-include .env
+export PORTA_POSTGRES
+
+.PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
+        psql sql conferir gabarito catalogo qualidade sla validar-contrato liberar-ia relatorios \
+        cenario dica cenarios testar-trilha testar-cenarios
+
+ajuda:  ## mostra esta ajuda
+	@echo ""
+	@echo "  Liga Sudoers - Governanca, Catalogo, Contratos e Qualidade de Dados"
+	@echo "  ---------------------------------------------------------------"
+	@grep -hE '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
+	  | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[1m%-18s\033[0m %s\n", $$1, $$2}'
+	@echo ""
+	@echo "  Etapas do make conferir e=N: 0 ambiente, 1 inventario, 2 glossario,"
+	@echo "  3 catalogo, 4 contrato, 5 SLA, 6 qualidade, 7 LGPD, 8 IA"
+	@echo "  Chamados do dia a dia (depois da trilha): make cenarios"
+	@echo ""
+
+# ---------------------------------------------------------------- ambiente
+verificar:   ## confere Docker, porta e memoria ANTES de subir
+	@bash scripts/verificar.sh
+
+subir:       ## sobe o banco e as ferramentas, e carrega tudo na primeira vez
+	$(DC) up -d --build
+	@echo "aguardando os containers ficarem prontos..."
+	@bash scripts/esperar.sh
+	@$(FERR) bash carga/carregar.sh
+	@echo ""
+	@echo "  Tudo no ar."
+	@echo "  Primeira vez? Continue em trilha/01_inventario/README.md"
+	@echo "  Voltando?     make status mostra onde voce parou"
+	@echo ""
+
+carregar:    ## carrega o ambiente (args=--limpar apaga TUDO e carrega de novo)
+	@bash scripts/esperar.sh
+	@$(FERR) bash carga/carregar.sh $(args)
+
+status:      ## onde eu parei? os servicos e o que ja foi feito em cada etapa
+	@bash scripts/status.sh
+
+derruba:     ## para os containers (MANTEM os dados e o seu trabalho)
+	$(DC) down
+
+limpar:      ## para tudo e APAGA o banco (os seus artefatos continuam na pasta)
+	@SIM=$(SIM) bash scripts/limpar.sh
+
+logs:        ## segue os logs de um servico (make logs s=postgres)
+	$(DC) logs -f $(s)
+
+consertar:   ## recria os containers (NAO apaga os dados)
+	$(DC) up -d --force-recreate
+	@bash scripts/esperar.sh
+
+diagnostico: ## junta tudo que o instrutor precisa para te ajudar
+	@bash scripts/diagnostico.sh
+
+# --------------------------------------------------------------- trabalho
+psql:        ## abre o psql no Data Warehouse (saia com \q)
+	@docker exec -it governanca_postgres $(PSQL)
+
+sql:         ## roda um arquivo .sql no DW (make sql f=lgpd/perfis.sql)
+	@test -n "$(f)" || (echo "uso: make sql f=caminho/do/arquivo.sql" && exit 1)
+	@$(FERR) psql -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers_dw -f $(f)
+
+# ---------------------------------------------------------------- provas
+conferir:    ## fiz certo? uma etapa (e=3) ou um chamado (c=j1)
+	@if [ -n "$(c)" ]; then bash scripts/cenario.sh conferir "$(c)"; else bash scripts/conferir.sh $(e); fi
+
+gabarito:    ## aplica a RESPOSTA de uma etapa (make gabarito e=1)
+	@test -n "$(e)" || (echo "uso: make gabarito e=N   (N de 1 a 8)" && exit 1)
+	@bash scripts/esperar.sh && $(FERR) python -m liga.gabarito e=$(e)
+
+# ------------------------------------------------- comandos de governanca
+catalogo:    ## gera as paginas do catalogo em saida/catalogo/
+	@bash scripts/esperar.sh && $(FERR) python -m liga.gov catalogo
+
+qualidade:   ## roda as suas regras de qualidade e lista o que foi encontrado
+	@bash scripts/esperar.sh && $(FERR) python -m liga.gov qualidade
+
+sla:         ## avalia o SLA e registra as violacoes em gov.sla_violacoes
+	@bash scripts/esperar.sh && $(FERR) python -m liga.gov sla
+
+validar-contrato: ## compara o contrato com a tabela real da origem
+	@bash scripts/esperar.sh && $(FERR) python -m liga.gov validar-contrato
+
+liberar-ia:  ## mostra o que a IA pode ler e o que foi barrado, com o motivo
+	@bash scripts/esperar.sh && $(FERR) python -m liga.gov liberar-ia
+
+relatorios:  ## mostra o faturamento pelos dois relatorios (etapa 2)
+	@bash scripts/esperar.sh && $(FERR) python -m liga.gov relatorios
+
+# ---------------------------------------------------------- chamados do dia a dia
+cenario:     ## abre um chamado do dia a dia (make cenario c=j1); c=0 desfaz os abertos
+	@test -n "$(c)" || (echo "uso: make cenario c=j1   (c=0 desfaz os abertos; a lista: make cenarios)" && exit 1)
+	@bash scripts/cenario.sh abrir "$(c)"
+
+dica:        ## a proxima dica de um chamado (make dica c=j1)
+	@test -n "$(c)" || (echo "uso: make dica c=j1" && exit 1)
+	@bash scripts/cenario.sh dica "$(c)"
+
+cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
+	@bash scripts/cenario.sh listar
+
+# ----------------------------------------------------------------- manutencao
+testar-trilha: ## (manutencao) aplica os gabaritos em ordem e confere a trilha inteira
+	@bash scripts/esperar.sh && $(FERR) python tests/testar_trilha.py $(args)
+
+testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
+	@bash scripts/esperar.sh
+	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
+	@$(FERR) python tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
