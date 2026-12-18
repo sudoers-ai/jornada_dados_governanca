@@ -5,7 +5,7 @@
 A auditoria quer um painel que, a qualquer momento, diga se o cadastro de
 clientes está saudável: uma linha por teste, verde ou vermelho. Não basta um
 número solto -- eles querem ver cada dimensão de qualidade separada:
-completude, validade, unicidade, consistência e atualidade.
+completude, validade, unicidade, consistencia e atualidade.
 
 Monte a visão `chamados.testes_qualidade` sobre `chamados.cadastro_q`, com um
 teste por dimensão. A UF válida está em `chamados.uf_valida`; a data de

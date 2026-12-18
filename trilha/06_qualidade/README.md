@@ -14,7 +14,7 @@ plantados**. Tipos de regra disponiveis:
 
 - `nao_nulo` (completude), `unico` (unicidade), `nao_futuro` (atualidade);
 - `formato` com `parametros.regex` (validade);
-- `dominio` com `parametros.valores` (consistência).
+- `dominio` com `parametros.valores` (consistencia).
 
 ## Sua vez
 
