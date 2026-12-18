@@ -3,6 +3,7 @@
 -- Edite este arquivo (chamados/j1.sql), complete o INSERT marcado e rode:
 --   make sql f=chamados/j1.sql   depois   make conferir c=j1
 
+DROP TABLE IF EXISTS chamados.inventario CASCADE;
 CREATE TABLE chamados.inventario (
     tabela    text PRIMARY KEY,
     dono      text,
@@ -18,6 +19,7 @@ INSERT INTO chamados.inventario (tabela, dono, steward, custodian) VALUES
   ('dim_produtos',       'Catalogo de Produtos',     'Analista de Produtos',   'Engenharia de Dados da Liga');
 
 -- A tabela nova do relatorio do Comercial:
+DROP TABLE IF EXISTS chamados.faturamento_regional CASCADE;
 CREATE TABLE chamados.faturamento_regional (uf char(2), faturamento numeric(12,2));
 INSERT INTO chamados.faturamento_regional VALUES ('SP', 1000), ('RJ', 500), ('MG', 300);
 
