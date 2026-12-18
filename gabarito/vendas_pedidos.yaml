@@ -6,7 +6,7 @@
 produto: pedidos_vendas
 versao: 1.0.0
 responsaveis:
-  produtor: Comercial (Capitao Manza)
+  produtor: Comercial (Capitão Manza)
   consumidor: Engenharia de Dados da Liga
 esquema:
   - coluna: id

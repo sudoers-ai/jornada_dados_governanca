@@ -6,7 +6,7 @@
 tabelas:
   fato_pedidos:
     dominio: Comercial
-    dono: Comercial (Capitao Manza)
+    dono: Comercial (Capitão Manza)
     steward: Analista de Vendas
     custodian: Engenharia de Dados da Liga
   fato_ciclo_pedido:

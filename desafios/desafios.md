@@ -22,7 +22,7 @@ errado. No **Pleno**, você recebe só o sintoma e investiga a causa. No
 | | O chamado | De quem |
 |---|---|---|
 | j1 | De quem é esta tabela? | Comercial |
-| j2 | Esse campo pode ir para o parceiro? | Marketing, via Jurídico |
+| j2 | Esse campo pode ir para o parceiro? | Gabriela, de Governança |
 | j3 | Qual é a definição de faturamento? | Financeiro |
 
 ## Pleno

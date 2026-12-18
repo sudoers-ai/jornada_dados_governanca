@@ -1,6 +1,6 @@
 # De quem é esta tabela?
 
-**De:** Capita Manza, do Comercial
+**De:** Capitão Manza, do Comercial
 
 Apareceu no Data Warehouse uma tabela nova, `faturamento_regional`, que o time
 usa num relatório novo. Quando perguntei quem responde por ela, ninguém soube
