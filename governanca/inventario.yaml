@@ -1,0 +1,67 @@
+# Inventario de dados - a SUA vez (etapa 1)
+# Preencha, para CADA tabela, quem responde por ela:
+#   dono      quem responde pelo dado no negocio (uma area ou papel, nunca "TI")
+#   steward   quem cuida da definicao e da qualidade
+#   custodian quem cuida da guarda tecnica
+# Troque os ??? pela sua resposta. Roteiro: trilha/01_inventario/README.md
+tabelas:
+  fato_pedidos:
+    dominio: "???"
+    dono: "???"
+    steward: "???"
+    custodian: "???"
+  fato_ciclo_pedido:
+    dominio: "???"
+    dono: "???"
+    steward: "???"
+    custodian: "???"
+  fato_entregas:
+    dominio: "???"
+    dono: "???"
+    steward: "???"
+    custodian: "???"
+  fato_peso_diario:
+    dominio: "???"
+    dono: "???"
+    steward: "???"
+    custodian: "???"
+  dim_pessoas:
+    dominio: "???"
+    dono: "???"
+    steward: "???"
+    custodian: "???"
+  dim_produtos:
+    dominio: "???"
+    dono: "???"
+    steward: "???"
+    custodian: "???"
+  dim_tempo:
+    dominio: "???"
+    dono: "???"
+    steward: "???"
+    custodian: "???"
+  dim_localidade:
+    dominio: "???"
+    dono: "???"
+    steward: "???"
+    custodian: "???"
+  dim_dispositivo:
+    dominio: "???"
+    dono: "???"
+    steward: "???"
+    custodian: "???"
+  dim_transportadora:
+    dominio: "???"
+    dono: "???"
+    steward: "???"
+    custodian: "???"
+  dim_forma_pagamento:
+    dominio: "???"
+    dono: "???"
+    steward: "???"
+    custodian: "???"
+  clientes_cadastro:
+    dominio: "???"
+    dono: "???"
+    steward: "???"
+    custodian: "???"

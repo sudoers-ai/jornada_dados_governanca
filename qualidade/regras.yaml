@@ -1,0 +1,8 @@
+# Regras de qualidade - a SUA vez (etapa 6)
+# Uma regra por dimensao, sobre gov.clientes_cadastro. Tipos possiveis:
+#   nao_nulo | unico | nao_futuro | formato (parametros.regex) | dominio (parametros.valores)
+# Roteiro: trilha/06_qualidade/README.md
+regras:
+  - dimensao: "???"
+    coluna: "???"
+    tipo: "???"

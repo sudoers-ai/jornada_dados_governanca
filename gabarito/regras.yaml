@@ -1,0 +1,28 @@
+# Regras de qualidade - GABARITO
+# Uma regra por dimensao, sobre o cadastro de clientes (gov.clientes_cadastro).
+# Juntas, elas reencontram todos os defeitos plantados.
+regras:
+  - dimensao: completude
+    coluna: cpf
+    tipo: nao_nulo
+  - dimensao: unicidade
+    coluna: cpf
+    tipo: unico
+  - dimensao: validade
+    coluna: email
+    tipo: formato
+    parametros:
+      regex: '@'
+  - dimensao: validade
+    coluna: telefone
+    tipo: formato
+    parametros:
+      regex: '^[0-9]{10,11}$'
+  - dimensao: consistencia
+    coluna: uf
+    tipo: dominio
+    parametros:
+      valores: [SP, MG, RJ]
+  - dimensao: atualidade
+    coluna: dt_cadastro
+    tipo: nao_futuro

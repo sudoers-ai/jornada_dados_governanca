@@ -1,0 +1,32 @@
+# Classificacao de dados sensiveis - GABARITO
+# Cada coluna do cadastro de clientes: a classe, se e dado pessoal e a base
+# legal (sempre "a validar com Juridico", nunca inventada).
+colunas:
+  cpf:
+    classe: restrita
+    dado_pessoal: true
+    base_legal: a validar com Juridico e Privacidade
+  email:
+    classe: confidencial
+    dado_pessoal: true
+    base_legal: a validar com Juridico e Privacidade
+  telefone:
+    classe: confidencial
+    dado_pessoal: true
+    base_legal: a validar com Juridico e Privacidade
+  nome:
+    classe: interna
+    dado_pessoal: true
+    base_legal: a validar com Juridico e Privacidade
+  uf:
+    classe: interna
+    dado_pessoal: false
+    base_legal: nao se aplica
+  dt_cadastro:
+    classe: interna
+    dado_pessoal: false
+    base_legal: nao se aplica
+  consentimento_marketing:
+    classe: interna
+    dado_pessoal: false
+    base_legal: nao se aplica

@@ -1,0 +1,16 @@
+# SLA de dados - GABARITO
+# Os tres indicadores de servico dos dados, com os limites que, se furados,
+# viram violacao registrada (make sla).
+indicadores:
+  atualidade:
+    descricao: Nenhuma tabela do DW pode estar com a carga atrasada alem do limite.
+    max_horas: 24
+  completude:
+    descricao: O CPF do cadastro de clientes tem que estar sempre preenchido.
+    tabela: gov.clientes_cadastro
+    coluna: cpf
+    min_preenchido_pct: 100
+  disponibilidade:
+    descricao: A fato de ciclo do pedido tem que ter um volume minimo de linhas.
+    tabela: public.fato_ciclo_pedido
+    min_linhas: 1000

@@ -1,0 +1,10 @@
+# Liberacao de dados para a IA - a SUA vez (etapa 8)
+# Liste o que a IA pode ler. Cada item precisa de: tabela com dono no
+# inventario (etapa 1), permissao: true e classificacao adequada (etapa 7).
+# Dado confidencial/restrito so entra com mascarado: true.
+# Roteiro: trilha/08_ia/README.md
+liberados:
+  - tabela: "???"
+    coluna: "???"
+    permissao: "???"
+    finalidade: "???"

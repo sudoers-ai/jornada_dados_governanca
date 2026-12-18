@@ -1,0 +1,20 @@
+# Catalogo e linhagem - a SUA vez (etapa 3)
+# Para cada coluna do painel, o que ela significa, o tipo tecnico e a linhagem
+# salto a salto ate a ORIGEM. Formato do salto: dw:schema.tabela.coluna ou
+# oltp:schema.tabela.coluna. Roteiro: trilha/03_catalogo/README.md
+colunas:
+  faturamento_mensal:
+    descricao_negocio: "???"
+    tipo_tecnico: "???"
+    linhagem:
+      - "???"
+  clientes_ativos:
+    descricao_negocio: "???"
+    tipo_tecnico: "???"
+    linhagem:
+      - "???"
+  peso_medio_diario:
+    descricao_negocio: "???"
+    tipo_tecnico: "???"
+    linhagem:
+      - "???"

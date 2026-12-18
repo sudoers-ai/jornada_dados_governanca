@@ -1,0 +1,66 @@
+# Inventario de dados - GABARITO
+# Cada tabela do Data Warehouse (e o cadastro de clientes) com o seu
+# responsavel: dono (responde pelo dado no negocio), steward (cuida da
+# definicao e da qualidade) e custodian (cuida da guarda tecnica).
+# Todos os nomes sao papeis/areas da Liga Sudoers, nunca "TI".
+tabelas:
+  fato_pedidos:
+    dominio: Comercial
+    dono: Comercial (Capitao Manza)
+    steward: Analista de Vendas
+    custodian: Engenharia de Dados da Liga
+  fato_ciclo_pedido:
+    dominio: Operacoes
+    dono: Operacoes (Thalyra)
+    steward: Analista de Operacoes
+    custodian: Engenharia de Dados da Liga
+  fato_entregas:
+    dominio: Logistica
+    dono: Logistica (Thalyra)
+    steward: Analista de Logistica
+    custodian: Engenharia de Dados da Liga
+  fato_peso_diario:
+    dominio: Logistica
+    dono: Logistica (Thalyra)
+    steward: Analista de Logistica
+    custodian: Engenharia de Dados da Liga
+  dim_pessoas:
+    dominio: Cadastro
+    dono: Cadastro de Clientes (Sudoers)
+    steward: Steward de Clientes
+    custodian: Engenharia de Dados da Liga
+  dim_produtos:
+    dominio: Catalogo
+    dono: Catalogo de Produtos
+    steward: Analista de Produtos
+    custodian: Engenharia de Dados da Liga
+  dim_tempo:
+    dominio: Plataforma
+    dono: Plataforma de Dados (Sudoers)
+    steward: Engenharia de Dados da Liga
+    custodian: Engenharia de Dados da Liga
+  dim_localidade:
+    dominio: Plataforma
+    dono: Plataforma de Dados (Sudoers)
+    steward: Engenharia de Dados da Liga
+    custodian: Engenharia de Dados da Liga
+  dim_dispositivo:
+    dominio: Antifraude
+    dono: Antifraude (A Fera)
+    steward: Analista de Antifraude
+    custodian: Engenharia de Dados da Liga
+  dim_transportadora:
+    dominio: Logistica
+    dono: Logistica (Thalyra)
+    steward: Analista de Logistica
+    custodian: Engenharia de Dados da Liga
+  dim_forma_pagamento:
+    dominio: Financeiro
+    dono: Financeiro (Aelthar)
+    steward: Analista Financeiro
+    custodian: Engenharia de Dados da Liga
+  clientes_cadastro:
+    dominio: Cadastro
+    dono: Cadastro de Clientes (Sudoers)
+    steward: Steward de Clientes
+    custodian: Engenharia de Dados da Liga

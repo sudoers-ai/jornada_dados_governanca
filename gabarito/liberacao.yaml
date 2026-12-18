@@ -1,0 +1,18 @@
+# Liberacao de dados para a IA - GABARITO
+# Cada conjunto que a IA pode ler precisa de: tabela com dono no inventario,
+# permissao registrada e classificacao adequada (dado confidencial/restrito
+# so com mascara). O que nao passa nessa porta NAO entra.
+liberados:
+  - tabela: gov.clientes_cadastro
+    coluna: uf
+    permissao: true
+    finalidade: analise regional de demanda
+  - tabela: gov.clientes_cadastro
+    coluna: consentimento_marketing
+    permissao: true
+    finalidade: segmentacao de campanhas
+  - tabela: gov.clientes_cadastro
+    coluna: cpf
+    permissao: true
+    mascarado: true
+    finalidade: deduplicacao de clientes (CPF so mascarado)
