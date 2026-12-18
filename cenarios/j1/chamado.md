@@ -1,10 +1,10 @@
-# De quem e esta tabela?
+# De quem é esta tabela?
 
 **De:** Capita Manza, do Comercial
 
 Apareceu no Data Warehouse uma tabela nova, `faturamento_regional`, que o time
-usa num relatorio novo. Quando perguntei quem responde por ela, ninguem soube
-dizer: nao tem dono, nao tem steward, nao tem custodian.
+usa num relatório novo. Quando perguntei quem responde por ela, ninguém soube
+dizer: não tem dono, não tem steward, não tem custodian.
 
-Sem responsavel, ninguem corrige um erro nem aprova um acesso. Pode registrar
-quem cuida dessa tabela no nosso inventario?
+Sem responsável, ninguém corrige um erro nem aprova um acesso. Pode registrar
+quem cuida dessa tabela no nosso inventário?

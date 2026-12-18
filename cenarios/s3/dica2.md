@@ -1,1 +1,1 @@
-**Dica 2: o que esta errado.** A bateria de hoje so tem duas linhas, e as duas devolvem `true` fixo -- nunca ficariam vermelhas. Faltam tres dimensoes (unicidade, consistencia, atualidade), e os `ok` precisam SAIR dos dados, com `count(*) FILTER (WHERE ...) = 0`, nao de um valor fixo.
+**Dica 2: o que está errado.** A bateria de hoje só tem duas linhas, e as duas devolvem `true` fixo -- nunca ficariam vermelhas. Faltam três dimensões (unicidade, consistência, atualidade), e os `ok` precisam SAIR dos dados, com `count(*) FILTER (WHERE ...) = 0`, não de um valor fixo.

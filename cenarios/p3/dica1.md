@@ -1,1 +1,1 @@
-**Dica 1: onde olhar.** Rode `SELECT id, nome, cpf, regexp_replace(cpf,'[^0-9]','','g') AS so_digitos FROM chamados.contatos ORDER BY id;`. Olhe os ids 1 e 3, e os ids 2 e 5: o numero e o mesmo depois de tirar ponto e traco?
+**Dica 1: onde olhar.** Rode `SELECT id, nome, cpf, regexp_replace(cpf,'[^0-9]','','g') AS so_digitos FROM chamados.contatos ORDER BY id;`. Olhe os ids 1 e 3, e os ids 2 e 5: o número e o mesmo depois de tirar ponto e traço?

@@ -1,23 +1,23 @@
-# Glossario da disciplina
+# Glossário da disciplina
 
 > [README principal](../README.md)
 
-| Termo | O que e |
+| Termo | O que é |
 |---|---|
-| **Data owner (dono)** | quem responde pelo dado no negocio; decide acesso e finalidade |
-| **Data steward** | quem cuida da definicao e da qualidade do dado |
-| **Data custodian** | quem cuida da guarda tecnica (armazenamento, backup, acesso) |
-| **Inventario** | a lista do que existe, com responsavel, para cada tabela |
-| **Glossario de negocio** | a definicao unica de cada termo (faturamento, cliente ativo...) |
-| **Catalogo** | os metadados tecnicos e de negocio de cada tabela e coluna |
-| **Linhagem** | o caminho de um dado, da coluna do painel ate a coluna de origem |
-| **Contrato de dados** | o acordo entre produtor e consumidor: esquema, semantica, versao |
-| **SLA de dados** | o nivel de servico: atualidade, completude, disponibilidade |
-| **Dimensao de qualidade** | completude, unicidade, validade, consistencia, acuracia, atualidade |
-| **Classificacao** | quao sensivel e um dado (publica, interna, confidencial, restrita) |
+| **Data owner (dono)** | quem responde pelo dado no negócio; decide acesso e finalidade |
+| **Data steward** | quem cuida da definição e da qualidade do dado |
+| **Data custodian** | quem cuida da guarda técnica (armazenamento, backup, acesso) |
+| **Inventário** | a lista do que existe, com responsável, para cada tabela |
+| **Glossário de negócio** | a definição única de cada termo (faturamento, cliente ativo...) |
+| **Catálogo** | os metadados técnicos e de negócio de cada tabela e coluna |
+| **Linhagem** | o caminho de um dado, da coluna do painel até a coluna de origem |
+| **Contrato de dados** | o acordo entre produtor e consumidor: esquema, semântica, versão |
+| **SLA de dados** | o nível de serviço: atualidade, completude, disponibilidade |
+| **Dimensão de qualidade** | completude, unicidade, validade, consistência, acuracia, atualidade |
+| **Classificação** | quão sensível é um dado (pública, interna, confidencial, restrita) |
 | **Dado pessoal** | o que identifica uma pessoa, sozinho ou combinado (LGPD) |
-| **Mascaramento** | mostrar o dado parcialmente (ex.: CPF `***.456.789-**`); nao e anonimizacao |
-| **Base legal** | a hipotese da LGPD que autoriza o tratamento (decisao do Juridico) |
+| **Mascaramento** | mostrar o dado parcialmente (ex.: CPF `***.456.789-**`); não é anonimização |
+| **Base legal** | a hipótese da LGPD que autoriza o tratamento (decisão do Jurídico) |
 
-> Os dados sao sinteticos. As classificacoes e os responsaveis sao **hipoteses
-> didaticas**; numa empresa, quem decide e a instituicao.
+> Os dados são sintéticos. As classificações e os responsáveis são **hipóteses
+> didaticas**; numa empresa, quem decide é a instituição.

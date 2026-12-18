@@ -3,21 +3,21 @@
 Os chamados do dia a dia: um problema de verdade, criado no seu ambiente.
 
     make cenario c=j1     abre o chamado j1 (cria o problema e mostra o pedido)
-    make dica c=j1        a proxima dica (sao 3: onde olhar, o que esta errado, como resolver)
+    make dica c=j1        a próxima dica (são 3: onde olhar, o que está errado, como resolver)
     make conferir c=j1    resolveu? sem estragar o resto?
     make cenarios         os chamados: abertos, resolvidos e as dicas vistas
     make cenario c=0      desfaz os chamados abertos (os seus arquivos ficam)
 
-Cada chamado e uma pasta em cenarios/<c>/:
+Cada chamado é uma pasta em cenarios/<c>/:
 
-    chamado.md            o pedido: '# Titulo' e '**De:** quem pediu'
+    chamado.md            o pedido: '# Título' e '**De:** quem pediu'
     dica1.md a dica3.md   as dicas
     consulta.sql          o problema: vira chamados/<c>.sql, o arquivo que o aluno corrige
     desfazer.sql          apaga o que o chamado criou (schema chamados)
     conferir.sql          devolve linhas (ok, texto): o que precisa estar certo.
                           As linhas '-- objeto: schema.nome' dizem o que tem que existir.
 
-O repositorio nao sabe de tokens: o relogio e os tokens de conhecimento sao da Jornada.
+O repositório não sabe de tokens: o relógio e os tokens de conhecimento são da Jornada.
 O estado fica em .cenarios.json (fora do git).
 """
 import datetime

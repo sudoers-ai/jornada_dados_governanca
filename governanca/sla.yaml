@@ -1,6 +1,6 @@
 # SLA de dados - a SUA vez (etapa 5)
-# Defina os limites dos tres indicadores. Depois, make sla avalia e registra
-# as violacoes. Roteiro: trilha/05_sla/README.md
+# Defina os limites dos três indicadores. Depois, make sla avalia e registra
+# as violações. Roteiro: trilha/05_sla/README.md
 indicadores:
   atualidade:
     descricao: "???"

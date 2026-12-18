@@ -3,21 +3,21 @@
 > [README principal](../../README.md) · Etapa 5 de 8 · artefato: `governanca/sla.yaml`
 
 Um dado pode estar certo e, ainda assim, chegar tarde ou incompleto. O **SLA de
-dados** combina o nivel de servico: quao atual, quao completo e quao disponivel
+dados** combina o nível de serviço: quão atual, quão completo e quão disponível
 o dado precisa estar.
 
-## O que voce vai fazer
+## O que você vai fazer
 
-Definir tres indicadores, com os limites que, se furados, viram **violacao
+Definir três indicadores, com os limites que, se furados, viram **violação
 registrada**:
 
-- **atualidade:** quanto tempo, no maximo, desde a ultima carga;
+- **atualidade:** quanto tempo, no máximo, desde a última carga;
 - **completude:** quanto de uma coluna precisa estar preenchido;
-- **disponibilidade:** quantas linhas, no minimo, uma tabela precisa ter.
+- **disponibilidade:** quantas linhas, no mínimo, uma tabela precisa ter.
 
 ## Sua vez
 
-Abra `governanca/sla.yaml` e defina os limites. Ha uma carga atrasada plantada
+Abra `governanca/sla.yaml` e defina os limites. Há uma carga atrasada plantada
 no ambiente: escolha um `max_horas` que a pegue. Depois:
 
 ```bash
@@ -30,9 +30,9 @@ make sla   # avalia e registra em gov.sla_violacoes
 make conferir e=5
 ```
 
-A prova: **a violacao plantada e registrada**. Se o limite de atualidade for
-frouxo demais, a violacao passa batido e a conferencia reprova.
+A prova: **a violação plantada é registrada**. Se o limite de atualidade for
+frouxo demais, a violação passa batido e a conferência reprova.
 
 ## Travou?
 
-`make gabarito e=5` aplica os limites de referencia.
+`make gabarito e=5` aplica os limites de referência.

@@ -1,1 +1,1 @@
-**Dica 2: o que esta errado.** A visao de hoje devolve so o cadastro oficial em `gov`, de cabeca. Ela ignora `chamados.backup_2025` e `chamados.export_bi`, que tambem tem CPF. O mapa precisa procurar as colunas do dicionario em TODAS as tabelas, nao numa lista fixa.
+**Dica 2: o que está errado.** A visão de hoje devolve só o cadastro oficial em `gov`, de cabeça. Ela ignora `chamados.backup_2025` e `chamados.export_bi`, que também tem CPF. O mapa precisa procurar as colunas do dicionario em TODAS as tabelas, não numa lista fixa.

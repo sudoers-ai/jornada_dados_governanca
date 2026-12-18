@@ -1,6 +1,6 @@
 # Contrato de dados: vendas -> dados - a SUA vez (etapa 4)
-# Descreva o esquema da origem (public.pedidos no transacional), a semantica
-# das colunas chave, as regras, os responsaveis e a versao (semver).
+# Descreva o esquema da origem (public.pedidos no transacional), a semântica
+# das colunas chave, as regras, os responsáveis e a versão (semver).
 # Roteiro: trilha/04_contrato/README.md
 produto: pedidos_vendas
 versao: "???"

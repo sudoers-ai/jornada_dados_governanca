@@ -1,1 +1,1 @@
-**Dica 1: onde olhar.** Rode `SELECT id, cpf, (cpf IS NOT NULL) AS marcado FROM chamados.cadastro_cpf ORDER BY id;`. Veja os ids 4 a 8: a regra atual marca todos como preenchidos. Um CPF de verdade tem quantos digitos?
+**Dica 1: onde olhar.** Rode `SELECT id, cpf, (cpf IS NOT NULL) AS marcado FROM chamados.cadastro_cpf ORDER BY id;`. Veja os ids 4 a 8: a regra atual marca todos como preenchidos. Um CPF de verdade tem quantos dígitos?

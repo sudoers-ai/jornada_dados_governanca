@@ -2,19 +2,19 @@
 
 > [README principal](../../README.md) · Etapa 6 de 8 · artefato: `qualidade/regras.yaml`
 
-Aqui a governanca **define as regras** de qualidade por dimensao. A implementacao
-(nos pipelines) e o monitoramento (em operacao) sao de outras disciplinas; aqui
-se diz o que e um defeito.
+Aqui a governança **define as regras** de qualidade por dimensão. A implementação
+(nos pipelines) e o monitoramento (em operação) são de outras disciplinas; aqui
+se diz o que é um defeito.
 
-## O que voce vai fazer
+## O que você vai fazer
 
-Escrever regras, por dimensao, sobre o cadastro de clientes
+Escrever regras, por dimensão, sobre o cadastro de clientes
 (`gov.clientes_cadastro`), de modo que elas reencontrem **todos os defeitos
 plantados**. Tipos de regra disponiveis:
 
 - `nao_nulo` (completude), `unico` (unicidade), `nao_futuro` (atualidade);
 - `formato` com `parametros.regex` (validade);
-- `dominio` com `parametros.valores` (consistencia).
+- `dominio` com `parametros.valores` (consistência).
 
 ## Sua vez
 
@@ -32,9 +32,9 @@ make qualidade   # roda as suas regras e lista o que acharam
 make conferir e=6
 ```
 
-A prova: **os defeitos plantados sao todos encontrados**. Falta uma dimensao?
-Fica um defeito sem regra, e a conferencia reprova.
+A prova: **os defeitos plantados são todos encontrados**. Falta uma dimensão?
+Fica um defeito sem regra, e a conferência reprova.
 
 ## Travou?
 
-`make gabarito e=6` aplica as regras de referencia.
+`make gabarito e=6` aplica as regras de referência.

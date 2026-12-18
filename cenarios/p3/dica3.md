@@ -1,1 +1,1 @@
-**Dica 3: como resolver.** Em `chamados/p3.sql`, troque a particao para `PARTITION BY regexp_replace(cpf,'[^0-9]','','g')` e mantenha o filtro de quem tem CPF (nao nulo e com digitos). Depois `make sql f=chamados/p3.sql` e `make conferir c=p3`.
+**Dica 3: como resolver.** Em `chamados/p3.sql`, troque a partição para `PARTITION BY regexp_replace(cpf,'[^0-9]','','g')` e mantenha o filtro de quem tem CPF (não nulo e com dígitos). Depois `make sql f=chamados/p3.sql` e `make conferir c=p3`.

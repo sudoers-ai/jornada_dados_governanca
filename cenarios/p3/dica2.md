@@ -1,1 +1,1 @@
-**Dica 2: o que esta errado.** A visao particiona por `cpf` como texto. "111.111.111-11" e "11111111111" sao textos diferentes, entao a regra nao ve que sao o mesmo cliente. E preciso comparar so os digitos.
+**Dica 2: o que está errado.** A visão particiona por `cpf` como texto. "111.111.111-11" e "11111111111" são textos diferentes, então a regra não vê que são o mesmo cliente. É preciso comparar só os dígitos.

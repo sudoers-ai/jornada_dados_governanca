@@ -1,6 +1,6 @@
-# Classificacao de dados sensiveis - a SUA vez (etapa 7)
+# Classificação de dados sensíveis - a SUA vez (etapa 7)
 # Classe de cada coluna do cadastro: publica | interna | confidencial | restrita.
-# Marque dado_pessoal (true/false). A base legal, na duvida, "a validar com Juridico".
+# Marque dado_pessoal (true/false). A base legal, na dúvida, "a validar com Juridico".
 # Roteiro: trilha/07_lgpd/README.md
 colunas:
   cpf:

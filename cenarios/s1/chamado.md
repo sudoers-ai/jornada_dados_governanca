@@ -1,26 +1,26 @@
-# O juridico quer saber onde esta o CPF do cliente
+# O jurídico quer saber onde está o CPF do cliente
 
-**De:** Juridico e Privacidade da Liga
+**De:** Jurídico e Privacidade da Liga
 
 Um cliente pediu, pela LGPD, para saber onde a Liga guarda os dados dele. O
-juridico precisa de um mapa: toda tabela e coluna que guarda dado pessoal
-(CPF, e-mail, telefone, nome), nao so o cadastro oficial em `gov`, mas tambem
-as copias que foram parar em outros lugares (backups, exports para BI).
+jurídico precisa de um mapa: toda tabela e coluna que guarda dado pessoal
+(CPF, e-mail, telefone, nome), não só o cadastro oficial em `gov`, mas também
+as cópias que foram parar em outros lugares (backups, exports para BI).
 
-A resposta obvia -- "esta no cadastro de clientes" -- esta incompleta: ha copias
-espalhadas. Monte a visao `chamados.mapa_pessoal` que lista cada lugar com dado
-pessoal. O `chamados.dicionario` ja diz quais nomes de coluna sao dado pessoal.
+A resposta óbvia -- "está no cadastro de clientes" -- está incompleta: há cópias
+espalhadas. Monte a visão `chamados.mapa_pessoal` que lista cada lugar com dado
+pessoal. O `chamados.dicionario` já diz quais nomes de coluna são dado pessoal.
 
-**Esta resolvido quando:** o mapa cobre todo lugar com dado pessoal em `gov` e
-nas copias do schema `chamados`, inclui todo lugar que guarda CPF, e nao lista
-colunas que nao sao dado pessoal (um protocolo de 11 digitos nao e CPF).
+**Está resolvido quando:** o mapa cobre todo lugar com dado pessoal em `gov` e
+nas cópias do schema `chamados`, inclui todo lugar que guarda CPF, e não lista
+colunas que não são dado pessoal (um protocolo de 11 dígitos não é CPF).
 
 ## Como resolver
 
-Chamado Senior: o pedido traz a pergunta; a investigacao e as decisoes sao suas.
+Chamado Sênior: o pedido traz a pergunta; a investigação e as decisões são suas.
 
-1. Veja o que o juridico considera dado pessoal: `SELECT * FROM chamados.dicionario;`
-2. Procure essas colunas em todas as tabelas, nao so no cadastro. O catalogo do
-   banco esta em `information_schema.columns`.
-3. Monte a visao `chamados.mapa_pessoal(schema_nome, tabela, coluna, classe)` em
+1. Veja o que o jurídico considera dado pessoal: `SELECT * FROM chamados.dicionario;`
+2. Procure essas colunas em todas as tabelas, não só no cadastro. O catálogo do
+   banco está em `information_schema.columns`.
+3. Monte a visão `chamados.mapa_pessoal(schema_nome, tabela, coluna, classe)` em
    `chamados/s1.sql`, rode `make sql f=chamados/s1.sql` e `make conferir c=s1`.

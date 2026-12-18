@@ -1,1 +1,1 @@
-**Onde olhar.** O relatorio da Capita Manza le a tabela `chamados.faturamento_regional`, mas ela nao aparece no `chamados.inventario`. Rode `SELECT * FROM chamados.inventario;` e compare com as tabelas que existem.
+**Onde olhar.** O relatório da Capita Manza lê a tabela `chamados.faturamento_regional`, mas ela não aparece no `chamados.inventario`. Rode `SELECT * FROM chamados.inventario;` e compare com as tabelas que existem.

@@ -1,8 +1,8 @@
-# Inventario de dados - a SUA vez (etapa 1)
+# Inventário de dados - a SUA vez (etapa 1)
 # Preencha, para CADA tabela, quem responde por ela:
-#   dono      quem responde pelo dado no negocio (uma area ou papel, nunca "TI")
-#   steward   quem cuida da definicao e da qualidade
-#   custodian quem cuida da guarda tecnica
+#   dono      quem responde pelo dado no negócio (uma área ou papel, nunca "TI")
+#   steward   quem cuida da definição e da qualidade
+#   custodian quem cuida da guarda técnica
 # Troque os ??? pela sua resposta. Roteiro: trilha/01_inventario/README.md
 tabelas:
   fato_pedidos:

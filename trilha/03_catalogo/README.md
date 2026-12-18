@@ -1,16 +1,16 @@
-# Etapa 3 - O catalogo e a linhagem
+# Etapa 3 - O catálogo e a linhagem
 
 > [README principal](../../README.md) · Etapa 3 de 8 · artefato: `governanca/catalogo.yaml`
 
-Quando o painel mostra um numero estranho, a primeira pergunta e: **de onde vem
-essa coluna?** O catalogo responde com metadados (tecnicos e de negocio) e com a
-**linhagem**: o caminho da coluna do painel ate a coluna de origem.
+Quando o painel mostra um número estranho, a primeira pergunta é: **de onde vem
+essa coluna?** O catálogo responde com metadados (técnicos e de negócio) e com a
+**linhagem**: o caminho da coluna do painel até a coluna de origem.
 
-## O que voce vai fazer
+## O que você vai fazer
 
-Documentar tres colunas do painel (`faturamento_mensal`, `clientes_ativos`,
-`peso_medio_diario`): o que significam, o tipo tecnico e a linhagem, salto a
-salto, ate o transacional.
+Documentar três colunas do painel (`faturamento_mensal`, `clientes_ativos`,
+`peso_medio_diario`): o que significam, o tipo técnico e a linhagem, salto a
+salto, até o transacional.
 
 ## Sua vez
 
@@ -20,7 +20,7 @@ formato `dw:schema.tabela.coluna` (no Data Warehouse) ou
 `oltp:schema.tabela.coluna` (no transacional, a origem). A linhagem tem que
 **chegar ao transacional**.
 
-Gere as paginas do catalogo:
+Gere as paginas do catálogo:
 
 ```bash
 make catalogo   # escreve saida/catalogo/index.md
@@ -37,7 +37,7 @@ para uma coluna que existe de verdade.
 
 ## Travou?
 
-`make gabarito e=3` preenche o catalogo de referencia.
+`make gabarito e=3` preenche o catálogo de referência.
 
 ## Aula no canal
 

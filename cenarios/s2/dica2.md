@@ -1,1 +1,1 @@
-**Dica 2: o que esta errado.** O procedimento de hoje so zera `nome` no cadastro. Faltam o `cpf` e o `email`, e falta o extrato do parceiro inteiro. E ele nao pode apagar linhas (os pedidos dependem do historico) nem mexer em outros clientes.
+**Dica 2: o que está errado.** O procedimento de hoje só zera `nome` no cadastro. Faltam o `cpf` e o `email`, e falta o extrato do parceiro inteiro. E ele não pode apagar linhas (os pedidos dependem do histórico) nem mexer em outros clientes.

@@ -1,19 +1,19 @@
-# Etapa 1 - Quem e o dono?
+# Etapa 1 - Quem é o dono?
 
 > [README principal](../../README.md) · Etapa 1 de 8 · artefato: `governanca/inventario.yaml`
 
-Dois relatorios da Liga mostram faturamentos diferentes, e ninguem sabe quem
-responde pelo numero. O primeiro passo da governanca e saber **o que existe** e
-**quem cuida**: o inventario.
+Dois relatórios da Liga mostram faturamentos diferentes, e ninguém sabe quem
+responde pelo número. O primeiro passo da governança é saber **o que existe** e
+**quem cuida**: o inventário.
 
-## O que voce vai fazer
+## O que você vai fazer
 
 Para cada tabela do Data Warehouse (e para o cadastro de clientes), registrar
-tres papeis:
+três papeis:
 
-- **dono (data owner):** quem responde pelo dado no negocio (uma area ou papel, nunca "TI");
-- **steward (data steward):** quem cuida da definicao e da qualidade;
-- **custodian (data custodian):** quem cuida da guarda tecnica.
+- **dono (data owner):** quem responde pelo dado no negócio (uma área ou papel, nunca "TI");
+- **steward (data steward):** quem cuida da definição e da qualidade;
+- **custodian (data custodian):** quem cuida da guarda técnica.
 
 Veja as tabelas que existem:
 
@@ -26,9 +26,9 @@ make psql
 
 Abra `governanca/inventario.yaml` e troque cada `???` pela sua resposta. Pense em
 quem, na Liga, responderia por cada dominio: o Comercial pelas vendas, a
-Logistica pelas entregas, o Financeiro pelos pagamentos, a Antifraude pelos
-dispositivos, o Cadastro pelos clientes, a Plataforma de Dados pelas dimensoes
-tecnicas (tempo, localidade).
+Logística pelas entregas, o Financeiro pelos pagamentos, a Antifraude pelos
+dispositivos, o Cadastro pelos clientes, a Plataforma de Dados pelas dimensões
+técnicas (tempo, localidade).
 
 ## Como saber que deu certo
 
@@ -36,14 +36,14 @@ tecnicas (tempo, localidade).
 make conferir e=1
 ```
 
-A prova desta etapa: **toda tabela do DW tem responsavel**. Enquanto faltar um
-dono, um steward ou um custodian, a conferencia reprova.
+A prova desta etapa: **toda tabela do DW tem responsável**. Enquanto faltar um
+dono, um steward ou um custodian, a conferência reprova.
 
 ## Travou?
 
-`make gabarito e=1` preenche o inventario com uma resposta pronta, para voce
+`make gabarito e=1` preenche o inventário com uma resposta pronta, para você
 comparar.
 
 ## Aula no canal
 
-- [A Historia do Bit, Cap. 04 - A Forma do Conhecimento (da tabua de argila ao Data Vault)](https://www.youtube.com/watch?v=N4nfVag-UWY)
+- [A História do Bit, Cap. 04 - A Forma do Conhecimento (da tabua de argila ao Data Vault)](https://www.youtube.com/watch?v=N4nfVag-UWY)

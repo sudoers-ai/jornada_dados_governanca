@@ -1,1 +1,1 @@
-**Dica 1: onde olhar.** O cliente 7 aparece em `chamados.cadastro` e em `chamados.export_parceiro` (duas linhas). Em `chamados.pedidos` ele tambem aparece, mas ali nao ha dado pessoal: so id e valor. "Esquecer" e tirar o dado pessoal de onde ele esta, sem sumir com as linhas.
+**Dica 1: onde olhar.** O cliente 7 aparece em `chamados.cadastro` e em `chamados.export_parceiro` (duas linhas). Em `chamados.pedidos` ele também aparece, mas ali não há dado pessoal: só id e valor. "Esquecer" é tirar o dado pessoal de onde ele está, sem sumir com as linhas.

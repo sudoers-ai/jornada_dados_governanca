@@ -1,6 +1,6 @@
-# Glossario de negocio - a SUA vez (etapa 2)
-# Defina UMA vez cada termo, com a consulta SQL que o mede. E o que faz o
-# relatorio do comercial e o do financeiro baterem. Roteiro: trilha/02_glossario/README.md
+# Glossário de negócio - a SUA vez (etapa 2)
+# Defina UMA vez cada termo, com a consulta SQL que o mede. É o que faz o
+# relatório do comercial e o do financeiro baterem. Roteiro: trilha/02_glossario/README.md
 termos:
   faturamento:
     definicao: "???"
