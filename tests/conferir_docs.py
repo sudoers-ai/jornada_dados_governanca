@@ -80,7 +80,7 @@ for arq in mds():
 # 5. cada etapa tem roteiro e esqueleto ------------------------------------
 ETAPA_ART = {
     1: ("governanca/inventario.yaml",),
-    2: ("governanca/glossario.yaml", "gabarito/glossario.yaml"),
+    2: ("governanca/glossario.yaml", "liga/referencia.json"),
     3: ("governanca/catalogo.yaml",),
     4: ("contratos/vendas_pedidos.yaml",),
     5: ("governanca/sla.yaml",),
@@ -106,14 +106,31 @@ for _pasta, _subs, _nomes in os.walk(RAIZ):
                                               "chamados", "dados", "carga", "tests")]
     for _n in _nomes:
         _rel = os.path.relpath(os.path.join(_pasta, _n), RAIZ).replace(os.sep, "/")
-        if _rel == _ALVO + "/glossario.yaml":
-            continue  # pendente: a conferencia da etapa 2 (liga/gov.py) le este arquivo
         if _rel.startswith(_ALVO + "/") or _n.startswith(_ALVO):
             erros.append("%s: a resposta da trilha nao fica no repositorio publico" % _rel)
         elif _n.endswith((".md", ".py", ".sh", ".txt", ".ipynb")):
             with open(os.path.join(_pasta, _n), encoding="utf-8", errors="ignore") as _fh:
                 if "make " + _ALVO in _fh.read():
                     erros.append("%s: oferece make %s" % (_rel, _ALVO))
+
+# a secao de ajuda que o «Travou?» manda ler tem de existir no curso
+_titulos, _citadas = set(), []
+for _pasta, _subs, _nomes in os.walk(RAIZ):
+    _subs[:] = [s for s in _subs if s not in (".git", "__pycache__", "saida", "trabalho",
+                                              "chamados", "dados", "tests")]
+    for _n in _nomes:
+        if not _n.endswith((".md", ".py")):
+            continue
+        with open(os.path.join(_pasta, _n), encoding="utf-8", errors="ignore") as _fh:
+            _txt = _fh.read()
+        if _n.endswith(".md"):
+            _titulos |= {re.sub(r"^#{1,6}\s+\W*", "", l).strip()
+                         for l in _txt.splitlines() if re.match(r"#{1,6}\s", l)}
+        _citadas += [(os.path.relpath(os.path.join(_pasta, _n), RAIZ), c)
+                     for c in re.findall(r"Leia o «([^»]+)» d[oa] ", _txt)]
+for _arq, _nome in _citadas:
+    if _nome not in _titulos:
+        erros.append("%s: manda ler «%s», que nao e titulo de secao do curso" % (_arq, _nome))
 
 print("links: %d   comandos make: %d" % (n_links, n_make))
 if erros:

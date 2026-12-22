@@ -20,9 +20,12 @@ As etapas, e o que o aluno constroi:
 Este modulo tambem move os comandos de conveniencia do Makefile:
   python -m liga.gov catalogo|qualidade|sla|validar-contrato|liberar-ia|relatorios
 """
+import json
+import os
 import sys
+from decimal import Decimal
 
-from liga.banco import (A, C, F, N, R, V, colunas, conexao_dw, conexao_oltp,
+from liga.banco import (A, C, F, N, R, RAIZ, V, colunas, conexao_dw, conexao_oltp,
                         existe_coluna, familia, ler_yaml, tabelas_base,
                         tem_placeholder, um, ErroArtefato)
 
@@ -138,13 +141,19 @@ def _escalar(cur, sql):
     return cur.fetchone()[0]
 
 
+def _referencia(etapa):
+    """Os numeros esperados, fixos porque os dados sao deterministicos."""
+    with open(os.path.join(RAIZ, "liga", "referencia.json"), encoding="utf-8") as fh:
+        return json.load(fh, parse_float=Decimal)["etapa%d" % etapa]
+
+
 def etapa2():
     rel = Rel()
     dados, parar = _ler(rel, 2)
     if parar:
         return rel
     termos = dados.get("termos") or {}
-    gab = ler_yaml("gabarito/glossario.yaml")["termos"]
+    ref = _referencia(2)
     con = conexao_dw()
     cur = con.cursor()
     try:
@@ -163,7 +172,7 @@ def etapa2():
             except Exception as e:
                 rel.erro("%s: a consulta nao rodou: %s" % (termo, str(e).splitlines()[0][:150]))
                 continue
-            esperado = _escalar(cur, gab[termo]["sql"])
+            esperado = ref[termo]
             if got is None or abs(_num(got) - _num(esperado)) > 0.02:
                 rel.erro("%s: a consulta deu %s, mas o valor correto (uma definicao so) e %s"
                          % (termo, got, esperado),
@@ -480,7 +489,7 @@ def etapa7():
         if not tem_role:
             rel.erro("falta o perfil perfil_marketing (rode lgpd/perfis.sql)",
                      "🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve.",
-                     "Leia o «Se deu errado» da etapa, rode make conferir e=7 para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia",
+                     "Leia o «FAQ e erros comuns» do curso, rode make conferir e=7 para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia",
                      "no privado ao entrar na Liga): cole essa saída e marque o Oráculo.",
                      "Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.")
         if not tem_view:
