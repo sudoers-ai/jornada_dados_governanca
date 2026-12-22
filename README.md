@@ -1,6 +1,7 @@
 # Liga Sudoers - Governança, Catálogo, Contratos e Qualidade de Dados
 
-<!-- JORNADA_NOME: pendente -->
+> 🗺️ **Na Jornada, este curso é «O dado que ninguém assume».** Você põe ordem na casa: cada dado ganha dono, definição e regra, para que o relatório tenha uma verdade só.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_governanca) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
 
 > Parte da Jornada de Dados. Repositório **autocontido**: roda sozinho, 100%
 > Docker. No Windows, siga antes o [guia do WSL2](docs/windows.md).
