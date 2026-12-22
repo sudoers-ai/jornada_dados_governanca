@@ -174,8 +174,7 @@ def etapa2():
                 continue
             esperado = ref[termo]
             if got is None or abs(_num(got) - _num(esperado)) > 0.02:
-                rel.erro("%s: a consulta deu %s, mas o valor correto (uma definicao so) e %s"
-                         % (termo, got, esperado),
+                rel.erro("%s: a consulta deu %s, e nao bate" % (termo, got),
                          "o comercial e o financeiro so batem quando os dois usam esta definicao")
             else:
                 rel.ok("%s: definido e medido (%s)" % (termo, esperado))
