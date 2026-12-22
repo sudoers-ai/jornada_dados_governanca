@@ -174,8 +174,12 @@ def etapa2():
                 continue
             esperado = ref[termo]
             if got is None or abs(_num(got) - _num(esperado)) > 0.02:
-                rel.erro("%s: a consulta deu %s, e nao bate" % (termo, got),
-                         "o comercial e o financeiro so batem quando os dois usam esta definicao")
+                detalhes = ["o comercial e o financeiro so batem quando os dois usam esta definicao"]
+                corte = ref.get(termo + "_corte_na_foto")   # um erro conhecido, nao a resposta
+                if got is not None and corte is not None and _num(got) == _num(corte):
+                    detalhes.append("esse e o numero de quem corta na foto do DW (01/09/2026 00:00): nao corte, "
+                                    "os pedidos feitos depois dela, no proprio dia 01/09, tambem contam")
+                rel.erro("%s: a consulta deu %s, e nao bate" % (termo, got), *detalhes)
             else:
                 rel.ok("%s: definido e medido (%s)" % (termo, esperado))
     finally:

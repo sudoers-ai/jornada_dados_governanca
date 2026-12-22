@@ -44,7 +44,10 @@ def conferir(faturamento, cliente_ativo):
 
     gov.ler_yaml = ler_yaml
     gov.conexao_dw = lambda: types.SimpleNamespace(cursor=lambda: Cursor(respostas), close=lambda: None)
-    return gov.etapa2().pend
+    rel = gov.etapa2()
+    global saida
+    saida = "\n".join(rel.render())
+    return rel.pend
 
 
 fat, ativos = REF["faturamento"], REF["cliente_ativo"]
@@ -57,6 +60,18 @@ for errado in (ativos + 1, ativos - 1):
     pend = conferir(fat, errado)
     assert len(pend) == 1 and pend[0].startswith("cliente_ativo:"), (errado, pend)
     assert "nao bate" in pend[0] and str(ativos) not in pend[0], "a mensagem mostrou o valor: " + pend[0]
+
+
+# quem corta na foto do DW continua reprovado, e a conferencia explica sem dizer o certo
+assert "cliente_ativo_corte_na_foto" in REF, "referencia.json: falta o numero de quem corta na foto"
+corte = REF["cliente_ativo_corte_na_foto"]
+assert corte != ativos, "o numero do corte na foto nao pode ser o certo"
+pend = conferir(fat, corte)
+assert len(pend) == 1 and pend[0].startswith("cliente_ativo:"), pend
+assert "corta na foto do DW" in saida and str(ativos) not in saida, saida
+for outro in (corte + 1, corte - 1, None):
+    conferir(fat, outro)
+    assert "corta na foto" not in saida, (outro, saida)
 
 
 def texto(caminho):
@@ -73,5 +88,6 @@ for caminho in ("trilha/02_glossario/README.md", "governanca/glossario.yaml"):
         assert data.strftime("%d/%m/%Y %H:%M") in lido, "%s: falta a data %s" % (caminho, data)
     assert "nem cancelado, nem devolvido" in lido, caminho + ": falta dizer que o pedido tem de ser valido"
     assert "Não há data final" in lido, caminho + ": falta dizer que a janela nao tem data final"
+    assert "não corte na data da foto" in lido, caminho + ": falta dizer que nao se corta na foto"
     assert "período recente" not in lido, caminho + ": janela vaga"
 print("OK etapa 2: aprova o numero certo, reprova o errado sem dizer o certo, e a janela esta escrita")
