@@ -23,8 +23,8 @@ Este modulo tambem move os comandos de conveniencia do Makefile:
 import json
 import os
 import sys
-from decimal import Decimal
 
+from liga import resumo
 from liga.banco import (A, C, F, N, R, RAIZ, V, colunas, conexao_dw, conexao_oltp,
                         existe_coluna, familia, ler_yaml, tabelas_base,
                         tem_placeholder, um, ErroArtefato)
@@ -142,9 +142,9 @@ def _escalar(cur, sql):
 
 
 def _referencia(etapa):
-    """Os numeros esperados, fixos porque os dados sao deterministicos."""
+    """Os numeros esperados, so em resumo (liga/resumo.py); fixos porque os dados sao deterministicos."""
     with open(os.path.join(RAIZ, "liga", "referencia.json"), encoding="utf-8") as fh:
-        return json.load(fh, parse_float=Decimal)["etapa%d" % etapa]
+        return json.load(fh)["etapa%d" % etapa]
 
 
 def etapa2():
@@ -172,11 +172,12 @@ def etapa2():
             except Exception as e:
                 rel.erro("%s: a consulta nao rodou: %s" % (termo, str(e).splitlines()[0][:150]))
                 continue
-            esperado = ref[termo]
-            if got is None or abs(_num(got) - _num(esperado)) > 0.02:
+            x = None if got is None else _num(got)
+            esperado = resumo.achar(termo, ref[termo], x, 0.02)
+            if esperado is None:
                 detalhes = ["o comercial e o financeiro so batem quando os dois usam esta definicao"]
-                corte = ref.get(termo + "_corte_na_foto")   # um erro conhecido, nao a resposta
-                if got is not None and corte is not None and _num(got) == _num(corte):
+                chave = termo + "_corte_na_foto"            # um erro conhecido, nao a resposta
+                if chave in ref and resumo.achar(chave, ref[chave], x) is not None:
                     detalhes.append("esse e o numero de quem corta na foto do DW (01/09/2026 00:00): nao corte, "
                                     "os pedidos feitos depois dela, no proprio dia 01/09, tambem contam")
                 rel.erro("%s: a consulta deu %s, e nao bate" % (termo, got), *detalhes)

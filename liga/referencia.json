@@ -1,7 +1,7 @@
 {
   "etapa2": {
-    "faturamento": 85119353.55,
-    "cliente_ativo": 398,
-    "cliente_ativo_corte_na_foto": 395
+    "faturamento": {"casas": 2, "resumo": "cc6a300017e3bf9be26ad6297f202a7524045d1759f9fda9ce400328c264d6af"},
+    "cliente_ativo": {"casas": 0, "resumo": "e65b444205260511be1ce4788cf7c76a40971372ad234ceffb85483aae2f6b0a"},
+    "cliente_ativo_corte_na_foto": {"casas": 0, "resumo": "792e99a49ca749e3c6693c7d1312f8874d17d41ef22c7c0a2204fed89c267e60"}
   }
 }

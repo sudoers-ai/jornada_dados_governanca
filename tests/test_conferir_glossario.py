@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""A conferencia da etapa 2 aprova o numero certo e reprova o errado, usando so
-liga/referencia.json e o arquivo do aluno. Sem banco: psycopg2, yaml, a conexao
-e os artefatos sao dubles."""
-import json
+"""A conferencia da etapa 2 aprova o numero certo e reprova o errado, usando so o
+resumo dos numeros de referencia e o arquivo do aluno. Sem banco: psycopg2, yaml,
+a conexao e os artefatos sao dubles. Os numeros daqui sao inventados."""
+import math
 import os
 import re
 import sys
@@ -14,10 +14,12 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 sys.modules.update({"psycopg2": types.ModuleType("psycopg2"), "yaml": types.ModuleType("yaml")})
 
-from liga import gov                                          # noqa: E402
+from liga import gov, resumo                                  # noqa: E402
 
-with open(os.path.join(RAIZ, "liga", "referencia.json"), encoding="utf-8") as fh:
-    REF = json.load(fh)["etapa2"]
+fat, ativos, corte = 1234567.89, 57, 52
+REF = {chave: resumo.guardar(chave, texto) for chave, texto in (
+    ("faturamento", "1234567.89"), ("cliente_ativo", "57"), ("cliente_ativo_corte_na_foto", "52"))}
+gov._referencia = lambda etapa: REF
 
 
 class Cursor:
@@ -50,26 +52,26 @@ def conferir(faturamento, cliente_ativo):
     return rel.pend
 
 
-fat, ativos = REF["faturamento"], REF["cliente_ativo"]
 assert conferir(fat, ativos) == [], "os numeros certos foram reprovados"
-for errado in (fat + 1, fat - 0.03, None):
-    pend = conferir(errado, ativos)
-    assert len(pend) == 1 and pend[0].startswith("faturamento:"), (errado, pend)
-    assert "nao bate" in pend[0] and str(fat) not in pend[0], "a mensagem mostrou o valor: " + pend[0]
-for errado in (ativos + 1, ativos - 1):
-    pend = conferir(fat, errado)
-    assert len(pend) == 1 and pend[0].startswith("cliente_ativo:"), (errado, pend)
-    assert "nao bate" in pend[0] and str(ativos) not in pend[0], "a mensagem mostrou o valor: " + pend[0]
+assert "(1234567.89)" in saida and "(57)" in saida, saida
 
+# a folga e a mesma de sempre, |obtido - esperado| <= 0.02, inclusive nas bordas
+DESVIOS = (0, 0.001, 0.0099, 0.01, 0.015, 0.0199, 0.019999999, 0.02, 0.020000001, 0.0201, 0.025, 0.03, 1)
+for d in [s * v for v in DESVIOS for s in (1, -1)]:
+    for obtido, certo, termo in ((fat + d, fat, "faturamento"), (ativos + d, ativos, "cliente_ativo")):
+        pend = conferir(obtido, ativos) if termo == "faturamento" else conferir(fat, obtido)
+        assert (pend == []) == (not abs(obtido - certo) > 0.02), (termo, d, pend)
+        if pend:
+            assert len(pend) == 1 and pend[0].startswith(termo + ":"), pend
+            assert "nao bate" in pend[0] and str(certo) not in pend[0].replace("deu %s," % obtido, ""), "a mensagem mostrou o valor: " + pend[0]
+for errado in (None, math.inf, -math.inf, math.nan, 1e308):
+    assert len(conferir(errado, ativos)) == 1 and len(conferir(fat, errado)) == 1, errado
 
 # quem corta na foto do DW continua reprovado, e a conferencia explica sem dizer o certo
-assert "cliente_ativo_corte_na_foto" in REF, "referencia.json: falta o numero de quem corta na foto"
-corte = REF["cliente_ativo_corte_na_foto"]
-assert corte != ativos, "o numero do corte na foto nao pode ser o certo"
 pend = conferir(fat, corte)
 assert len(pend) == 1 and pend[0].startswith("cliente_ativo:"), pend
 assert "corta na foto do DW" in saida and str(ativos) not in saida, saida
-for outro in (corte + 1, corte - 1, None):
+for outro in (corte + 1, corte - 1, corte + 0.001, None):
     conferir(fat, outro)
     assert "corta na foto" not in saida, (outro, saida)
 
