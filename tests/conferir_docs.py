@@ -10,7 +10,7 @@ O que e conferido:
   3. todo 'e=<etapa>' citado e uma etapa da trilha (0 a 8);
   4. todo 'c=<chamado>' citado e um chamado que existe (ou 0);
   5. cada etapa que conta tem a sua pasta de roteiro (trilha/NN_*/README.md),
-     o seu artefato-esqueleto e o seu gabarito.
+     o seu artefato-esqueleto.
 """
 import os
 import re
@@ -77,24 +77,43 @@ for arq in mds():
             if c not in CHAMADOS:
                 erros.append("%s: 'make %s c=%s': chamado desconhecido" % (arq, alvo, c))
 
-# 5. cada etapa tem roteiro, esqueleto e gabarito -------------------------
+# 5. cada etapa tem roteiro e esqueleto ------------------------------------
 ETAPA_ART = {
-    1: ("governanca/inventario.yaml", "gabarito/inventario.yaml"),
+    1: ("governanca/inventario.yaml",),
     2: ("governanca/glossario.yaml", "gabarito/glossario.yaml"),
-    3: ("governanca/catalogo.yaml", "gabarito/catalogo.yaml"),
-    4: ("contratos/vendas_pedidos.yaml", "gabarito/vendas_pedidos.yaml"),
-    5: ("governanca/sla.yaml", "gabarito/sla.yaml"),
-    6: ("qualidade/regras.yaml", "gabarito/regras.yaml"),
-    7: ("lgpd/classificacao.yaml", "gabarito/classificacao.yaml"),
-    8: ("ia/liberacao.yaml", "gabarito/liberacao.yaml"),
+    3: ("governanca/catalogo.yaml",),
+    4: ("contratos/vendas_pedidos.yaml",),
+    5: ("governanca/sla.yaml",),
+    6: ("qualidade/regras.yaml",),
+    7: ("lgpd/classificacao.yaml",),
+    8: ("ia/liberacao.yaml",),
 }
 import glob
-for n, (art, gab) in ETAPA_ART.items():
+for n, arts in ETAPA_ART.items():
     if not glob.glob(os.path.join(RAIZ, "trilha", "%02d_*" % n, "README.md")):
         erros.append("etapa %d: falta a pasta de roteiro trilha/%02d_*/README.md" % (n, n))
-    for p in (art, gab):
+    for p in arts:
         if not os.path.exists(os.path.join(RAIZ, p)):
             erros.append("etapa %d: falta o arquivo %s" % (n, p))
+
+# a resposta da trilha nao fica no repositorio publico: nem alvo make, nem
+# arquivo, nem a oferta dela nos textos
+_ALVO = "gabarito"
+if re.search(r"^%s[\w-]*:" % _ALVO, open(os.path.join(RAIZ, "Makefile"), encoding="utf-8").read(), re.M):
+    erros.append("Makefile: o alvo %s* nao volta ao repositorio publico" % _ALVO)
+for _pasta, _subs, _nomes in os.walk(RAIZ):
+    _subs[:] = [s for s in _subs if s not in (".git", "__pycache__", "saida", "trabalho",
+                                              "chamados", "dados", "carga", "tests")]
+    for _n in _nomes:
+        _rel = os.path.relpath(os.path.join(_pasta, _n), RAIZ).replace(os.sep, "/")
+        if _rel == _ALVO + "/glossario.yaml":
+            continue  # pendente: a conferencia da etapa 2 (liga/gov.py) le este arquivo
+        if _rel.startswith(_ALVO + "/") or _n.startswith(_ALVO):
+            erros.append("%s: a resposta da trilha nao fica no repositorio publico" % _rel)
+        elif _n.endswith((".md", ".py", ".sh", ".txt", ".ipynb")):
+            with open(os.path.join(_pasta, _n), encoding="utf-8", errors="ignore") as _fh:
+                if "make " + _ALVO in _fh.read():
+                    erros.append("%s: oferece make %s" % (_rel, _ALVO))
 
 print("links: %d   comandos make: %d" % (n_links, n_make))
 if erros:

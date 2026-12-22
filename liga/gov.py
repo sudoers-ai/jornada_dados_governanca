@@ -478,7 +478,7 @@ def etapa7():
         tem_role = bool(um(cur, "SELECT count(*) FROM pg_roles WHERE rolname='perfil_marketing'"))
         tem_view = existe_coluna(cur, "gov", "vw_clientes_marketing", "id")
         if not tem_role:
-            rel.erro("falta o perfil perfil_marketing (rode lgpd/perfis.sql; make gabarito e=7 aplica)")
+            rel.erro("falta o perfil perfil_marketing (rode lgpd/perfis.sql)")
         if not tem_view:
             rel.erro("falta a visao de dados minimos gov.vw_clientes_marketing (lgpd/perfis.sql)")
         if tem_view:

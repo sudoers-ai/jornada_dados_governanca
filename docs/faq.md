@@ -12,6 +12,8 @@
 | quero recomeçar do zero | | `make limpar` e depois `make subir` |
 
 A conferência só **lê** o ambiente: pode rodar quantas vezes quiser, não altera
-nada. Travou numa etapa? `make gabarito e=N` aplica a resposta pronta.
+nada.
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=N` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 Ainda preso? `make diagnostico` junta tudo que o instrutor precisa.

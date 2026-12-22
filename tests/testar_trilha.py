@@ -22,7 +22,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 
 from liga.banco import V, R, F
-from liga import gov, gabarito
+from liga import gov
 
 ARTEFATOS = sorted(set(gov.ART.values()) | {"lgpd/perfis.sql"})
 
@@ -63,6 +63,7 @@ def main():
                 print("  %sX%s etapa %d NAO reprovou com nada feito" % (R, F, n))
 
         if not so_reprova:
+            from liga import gabarito  # so existe na prova privada
             print()
             print("2) passar com o gabarito:")
             for n in range(1, gov.ULTIMA + 1):

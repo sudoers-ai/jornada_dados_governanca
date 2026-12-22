@@ -40,7 +40,7 @@ LIGA_CMD_CONFERIR  := $(FERR) psql -v ON_ERROR_STOP=1 -tAqX -U sudoers -d liga_s
 include liga.mk
 
 .PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
-        psql sql conferir gabarito catalogo qualidade sla validar-contrato liberar-ia relatorios \
+        psql sql conferir catalogo qualidade sla validar-contrato liberar-ia relatorios \
         cenario dica cenarios testar-trilha testar-cenarios \
         testar-sem-solucao testar-com-solucao testar-docs restaurar-momento
 
@@ -106,10 +106,6 @@ sql:         ## roda um arquivo .sql no DW (make sql f=lgpd/perfis.sql)
 conferir:    ## fiz certo? uma etapa (e=3) ou um chamado (c=j1)
 	@if [ -n "$(c)" ]; then bash scripts/cenario.sh conferir "$(c)"; else bash scripts/conferir.sh $(e); fi
 
-gabarito:    ## aplica a RESPOSTA de uma etapa (make gabarito e=1)
-	@test -n "$(e)" || (echo "uso: make gabarito e=N   (N de 1 a 8)" && exit 1)
-	@bash scripts/esperar.sh && $(FERR) python -m liga.gabarito e=$(e)
-
 # ------------------------------------------------- comandos de governanca
 catalogo:    ## gera as paginas do catalogo em saida/catalogo/
 	@bash scripts/esperar.sh && $(FERR) python -m liga.gov catalogo
@@ -142,7 +138,7 @@ cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
 	@bash scripts/cenario.sh listar
 
 # ----------------------------------------------------------------- manutencao
-testar-trilha: ## (manutencao) aplica os gabaritos em ordem e confere a trilha inteira
+testar-trilha: ## (manutencao) confere a trilha inteira (completa so via testar-com-solucao)
 	@bash scripts/esperar.sh && $(FERR) python tests/testar_trilha.py $(args)
 
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
@@ -157,13 +153,14 @@ testar-docs: ## (prova) coerencia dos .md e sentinela da familia de imagens
 	@$(MAKE) --no-print-directory conferir-videos
 
 testar-sem-solucao: subir ## (prova) etapas e chamados reprovam sem nada feito + docs
-	@$(FERR) python tests/testar_trilha.py
+	@$(FERR) python tests/testar_trilha.py --reprova
 	@$(FERR) python tests/testar_cenarios.py
 	@$(MAKE) --no-print-directory testar-docs
 
 testar-com-solucao: subir ## (prova, repo privado) aplica SOLUCOES=pasta: solucoes aprovam, erradas reprovam
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=caminho/da/pasta" && exit 1)
 	@test -d "$(SOLUCOES)" || { echo "  A pasta das solucoes nao existe: $(SOLUCOES)"; exit 1; }
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(MAKE) --no-print-directory testar-trilha
 	@rm -rf saida/solucoes && mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
 	@$(FERR) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r
 

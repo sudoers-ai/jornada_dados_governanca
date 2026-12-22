@@ -36,7 +36,9 @@ os mesmos números. Para trocar de versão depois, `make atualizar`.
 ## A trilha (8 etapas)
 
 Cada etapa pede um artefato que você escreve (um YAML, um SQL) e se prova com
-`make conferir e=N`. Travou? `make gabarito e=N` aplica a resposta pronta.
+`make conferir e=N`.
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=N` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 | Etapa | Você constrói | A prova |
 |---|---|---|
