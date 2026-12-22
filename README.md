@@ -104,10 +104,6 @@ Aulas mais longas, para quem quer ir além da trilha.
 **Curso Data Modeling**
 
 - [Data Modeling 01 - Introdução ao ambiente](https://www.youtube.com/watch?v=Kc-mmy8eMcA)
-
-🇬🇧 Desafio Bilíngue: leia este artigo em inglês e converse sobre ele com o Cogno, em inglês, para ganhar a insígnia Bilíngue.
-
-- [A little governance](https://medium.com/@aquino.vale/a-little-governance-f12156cf568e)
 <!-- videos:fim aprofundar -->
 
 Governança ainda não tem um curso próprio no canal: etapas sem aula ficam sem
