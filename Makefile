@@ -36,7 +36,7 @@ LIGA_DB_NAME       := liga_sudoers_dw
 # o momento instalado = a pasta que o volume do liga-dados carrega
 LIGA_CMD_MOMENTO   := $(FERR) sh -c 'ls -1 /momento 2>/dev/null | head -1'
 # confere as contagens-ancora do momento no transacional (erro => reprova)
-LIGA_CMD_CONFERIR  := $(FERR) psql -v ON_ERROR_STOP=1 -tAqX -U sudoers -d liga_sudoers -c "SELECT 1/(CASE WHEN (SELECT count(*) FROM pessoas)=500 AND (SELECT count(*) FROM produtos)=200 AND (SELECT count(*) FROM pedidos)=5000 AND (SELECT count(*) FROM itens_pedidos)=14976 THEN 1 ELSE 0 END)"
+LIGA_CMD_CONFERIR  := $(FERR) psql -v ON_ERROR_STOP=1 -tAqX -U sudoers -d liga_sudoers -c "SELECT 1/(CASE WHEN (SELECT count(*) FROM pessoas)=500 AND (SELECT count(*) FROM produtos)=200 AND (SELECT count(*) FROM pedidos)=5000 AND (SELECT count(*) FROM itens_pedidos)=14976 THEN 1 ELSE 0 END)" >/dev/null
 include liga.mk
 
 .PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
