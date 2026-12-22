@@ -478,7 +478,11 @@ def etapa7():
         tem_role = bool(um(cur, "SELECT count(*) FROM pg_roles WHERE rolname='perfil_marketing'"))
         tem_view = existe_coluna(cur, "gov", "vw_clientes_marketing", "id")
         if not tem_role:
-            rel.erro("falta o perfil perfil_marketing (rode lgpd/perfis.sql)")
+            rel.erro("falta o perfil perfil_marketing (rode lgpd/perfis.sql)",
+                     "🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve.",
+                     "Leia o «Se deu errado» da etapa, rode make conferir e=7 para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia",
+                     "no privado ao entrar na Liga): cole essa saída e marque o Oráculo.",
+                     "Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.")
         if not tem_view:
             rel.erro("falta a visao de dados minimos gov.vw_clientes_marketing (lgpd/perfis.sql)")
         if tem_view:
