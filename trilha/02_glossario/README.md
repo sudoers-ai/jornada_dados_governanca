@@ -11,7 +11,10 @@ antes de ferramenta, **combinar uma definição só**.
 Definir, de uma vez, dois termos, cada um com a consulta SQL que o mede:
 
 - **faturamento:** a receita que de fato aconteceu;
-- **cliente ativo:** quem comprou no período recente.
+- **cliente ativo:** quem tem pelo menos um pedido válido (nem cancelado, nem
+  devolvido) criado a partir de 02/08/2026 00:00, ou seja, desde 30 dias antes da
+  foto do DW (01/09/2026 00:00, `gov.ref()`). Não há data final: não corte na data
+  da foto, os pedidos feitos depois dela, no próprio dia 01/09, também contam.
 
 ## Sua vez
 
@@ -38,4 +41,4 @@ reprova.
 
 ## Travou?
 
-`make gabarito e=2` aplica as definições de referência.
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «FAQ e erros comuns» do curso, rode `make conferir e=2` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.

@@ -23,7 +23,6 @@ Todo `make` corresponde a comandos `docker`. O Makefile só poupa digitação.
 | Comando | O que faz |
 |---|---|
 | `make conferir e=N` | confere a etapa N (0 a 8) |
-| `make gabarito e=N` | aplica a resposta pronta da etapa N |
 | `make psql` | abre o psql no Data Warehouse |
 | `make sql f=arquivo.sql` | roda um .sql no DW |
 

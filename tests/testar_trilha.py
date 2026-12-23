@@ -22,17 +22,20 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 
 from liga.banco import V, R, F
-from liga import gov, gabarito
+from liga import gov
 
 ARTEFATOS = sorted(set(gov.ART.values()) | {"lgpd/perfis.sql"})
 
 
 def reprova(n):
+    """True: reprovou. False: passou. None: a conferencia quebrou, e quebrar nao
+    e reprovar."""
     try:
         return bool(gov.ETAPAS[n]().pend)
     except Exception as e:                      # noqa: BLE001
-        print("  %sX%s etapa %d quebrou: %s" % (R, F, n, str(e).splitlines()[0][:150]))
-        return True
+        print("  %sX%s etapa %d (%s) quebrou: %s"
+              % (R, F, n, gov.CURTO[n], (str(e).splitlines() or [repr(e)])[0][:150]))
+        return None
 
 
 def passa(n):
@@ -56,13 +59,17 @@ def main():
     try:
         print("1) reprovar com nada feito (os artefatos do esqueleto):")
         for n in range(1, gov.ULTIMA + 1):
-            if reprova(n):
+            resultado = reprova(n)
+            if resultado is None:
+                erros.append("etapa %d (%s): a conferencia quebrou" % (n, gov.CURTO[n]))
+            elif resultado:
                 print("  %sOK%s etapa %d reprova vazia" % (V, F, n))
             else:
                 erros.append("etapa %d NAO reprovou com nada feito" % n)
                 print("  %sX%s etapa %d NAO reprovou com nada feito" % (R, F, n))
 
         if not so_reprova:
+            from liga import gabarito  # so existe na prova privada
             print()
             print("2) passar com o gabarito:")
             for n in range(1, gov.ULTIMA + 1):
@@ -80,6 +87,8 @@ def main():
 
     print()
     if erros:
+        for e in erros:
+            print("%sX%s %s" % (R, F, e))
         print("%sX %d problema(s) na trilha.%s" % (R, len(erros), F))
         return 1
     if so_reprova:

@@ -5,6 +5,10 @@ termos:
   faturamento:
     definicao: "???"
     sql: "???"
+  # cliente ativo: pelo menos um pedido válido (nem cancelado, nem devolvido)
+  # criado a partir de 02/08/2026 00:00 (30 dias antes da foto do DW, que é
+  # 01/09/2026 00:00). Não há data final: não corte na data da foto, os pedidos
+  # feitos depois dela, no próprio dia 01/09, também contam.
   cliente_ativo:
     definicao: "???"
     sql: "???"

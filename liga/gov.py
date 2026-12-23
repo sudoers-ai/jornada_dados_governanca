@@ -20,9 +20,12 @@ As etapas, e o que o aluno constroi:
 Este modulo tambem move os comandos de conveniencia do Makefile:
   python -m liga.gov catalogo|qualidade|sla|validar-contrato|liberar-ia|relatorios
 """
+import json
+import os
 import sys
 
-from liga.banco import (A, C, F, N, R, V, colunas, conexao_dw, conexao_oltp,
+from liga import resumo
+from liga.banco import (A, C, F, N, R, RAIZ, V, colunas, conexao_dw, conexao_oltp,
                         existe_coluna, familia, ler_yaml, tabelas_base,
                         tem_placeholder, um, ErroArtefato)
 
@@ -138,13 +141,19 @@ def _escalar(cur, sql):
     return cur.fetchone()[0]
 
 
+def _referencia(etapa):
+    """Os numeros esperados, so em resumo (liga/resumo.py); fixos porque os dados sao deterministicos."""
+    with open(os.path.join(RAIZ, "liga", "referencia.json"), encoding="utf-8") as fh:
+        return json.load(fh)["etapa%d" % etapa]
+
+
 def etapa2():
     rel = Rel()
     dados, parar = _ler(rel, 2)
     if parar:
         return rel
     termos = dados.get("termos") or {}
-    gab = ler_yaml("gabarito/glossario.yaml")["termos"]
+    ref = _referencia(2)
     con = conexao_dw()
     cur = con.cursor()
     try:
@@ -163,11 +172,15 @@ def etapa2():
             except Exception as e:
                 rel.erro("%s: a consulta nao rodou: %s" % (termo, str(e).splitlines()[0][:150]))
                 continue
-            esperado = _escalar(cur, gab[termo]["sql"])
-            if got is None or abs(_num(got) - _num(esperado)) > 0.02:
-                rel.erro("%s: a consulta deu %s, mas o valor correto (uma definicao so) e %s"
-                         % (termo, got, esperado),
-                         "o comercial e o financeiro so batem quando os dois usam esta definicao")
+            x = None if got is None else _num(got)
+            esperado = resumo.achar(termo, ref[termo], x, 0.02)
+            if esperado is None:
+                detalhes = ["o comercial e o financeiro so batem quando os dois usam esta definicao"]
+                chave = termo + "_corte_na_foto"            # um erro conhecido, nao a resposta
+                if chave in ref and resumo.achar(chave, ref[chave], x) is not None:
+                    detalhes.append("esse e o numero de quem corta na foto do DW (01/09/2026 00:00): nao corte, "
+                                    "os pedidos feitos depois dela, no proprio dia 01/09, tambem contam")
+                rel.erro("%s: a consulta deu %s, e nao bate" % (termo, got), *detalhes)
             else:
                 rel.ok("%s: definido e medido (%s)" % (termo, esperado))
     finally:
@@ -478,7 +491,11 @@ def etapa7():
         tem_role = bool(um(cur, "SELECT count(*) FROM pg_roles WHERE rolname='perfil_marketing'"))
         tem_view = existe_coluna(cur, "gov", "vw_clientes_marketing", "id")
         if not tem_role:
-            rel.erro("falta o perfil perfil_marketing (rode lgpd/perfis.sql; make gabarito e=7 aplica)")
+            rel.erro("falta o perfil perfil_marketing (rode lgpd/perfis.sql)",
+                     "🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve.",
+                     "Leia o «FAQ e erros comuns» do curso, rode make conferir e=7 para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia",
+                     "no privado ao entrar na Liga): cole essa saída e marque o Oráculo.",
+                     "Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.")
         if not tem_view:
             rel.erro("falta a visao de dados minimos gov.vw_clientes_marketing (lgpd/perfis.sql)")
         if tem_view:

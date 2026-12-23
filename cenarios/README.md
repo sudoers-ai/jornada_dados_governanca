@@ -38,7 +38,7 @@ vazio a cada `make cenario` e some com o `make cenario c=0`. O motor fica em
 ## As regras
 
 - **Nenhum atalho resolve.** O defeito fica numa peca nova (o schema `chamados`),
-  que nem o `make gabarito` nem o `make carregar` consertam.
+  que o `make carregar` não conserta.
 - **Só vale com o chamado aberto:** sem o `make cenario`, o `make conferir c=` reprova.
 - **A última linha diz o que falta**, em português: é ela que a Jornada mostra.
 - **O repositório não sabe de tokens.** O relógio, o preço das dicas e os tokens
